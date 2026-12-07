@@ -1,0 +1,6 @@
+{#- The four institutions named in the brochure, as plain text (no emblems). -#}
+<ul class="clients">
+  {%- for c in clients[loc.code] %}
+  <li>{{ c }}</li>
+  {%- endfor %}
+</ul>

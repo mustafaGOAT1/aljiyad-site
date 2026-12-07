@@ -1,0 +1,17 @@
+---
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{%- for item in nav %}
+{%- for l in locales %}
+  <url>
+    <loc>{{ site.url }}/{{ l.prefix }}{{ item.slug }}</loc>
+    {%- for alt in locales %}
+    <xhtml:link rel="alternate" hreflang="{{ alt.code }}" href="{{ site.url }}/{{ alt.prefix }}{{ item.slug }}"/>
+    {%- endfor %}
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ site.url }}/{{ item.slug }}"/>
+  </url>
+{%- endfor %}
+{%- endfor %}
+</urlset>

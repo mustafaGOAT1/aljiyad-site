@@ -1,0 +1,92 @@
+---
+pagination:
+  data: locales
+  size: 1
+  alias: loc
+permalink: "/{{ loc.prefix }}"
+layout: layouts/base.njk
+slug: ""
+pageKey: home
+eleventyComputed:
+  title: "{{ i18n[loc.code].home.title }}"
+  description: "{{ i18n[loc.code].home.description }}"
+---
+{%- set t = i18n[loc.code] -%}
+<section class="hero pattern" aria-labelledby="hero-h">
+  <span class="corner corner-ts" aria-hidden="true"></span>
+  <span class="corner corner-te" aria-hidden="true"></span>
+  <div class="wrap hero-inner">
+    <h1 id="hero-h" class="hero-logo">
+      <img src="/assets/img/logo-light-480.webp" srcset="/assets/img/logo-light-480.webp 480w, /assets/img/logo-light-960.webp 960w" sizes="(min-width: 700px) 440px, 80vw" width="960" height="395" alt="{{ t.home.h1 }}" fetchpriority="high">
+    </h1>
+    <p class="tagline">{{ t.meta.tagline }}</p>
+    <p class="hero-lead">{{ t.home.lead }}</p>
+    <div class="actions actions-center">
+      <a class="btn btn-gold" href="/{{ loc.prefix }}contact.html">{{ t.cta.contact }}</a>
+      <a class="btn btn-outline-light" href="/{{ loc.prefix }}services.html">{{ t.cta.services }}</a>
+    </div>
+    <h2 class="visually-hidden">{{ t.home.fieldsHeading }}</h2>
+    <ul class="fields">
+      {%- for f in t.home.fields %}
+      <li>{{ f }}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+  <img class="skyline" src="/assets/img/skyline-1020.webp" srcset="/assets/img/skyline-1020.webp 1020w, /assets/img/skyline-2040.webp 2040w" sizes="(min-width: 1100px) 1020px, 100vw" width="2040" height="543" alt="{{ t.img.skyline }}" loading="lazy" decoding="async">
+</section>
+
+<section class="section" aria-labelledby="featured-h">
+  <div class="wrap feature">
+    <figure class="mat">
+      {%- set photo = "opening-guests" %}{% set alt = t.img["opening-guests"] %}{% set sizes = "(min-width: 900px) 55vw, 100vw" %}
+      {% include "partials/photo.njk" %}
+    </figure>
+    <div class="feature-copy">
+      <p class="kicker">{{ t.home.featuredKicker }}</p>
+      <h2 id="featured-h">{{ t.home.featuredHeading }}</h2>
+      <span class="divider divider-start" aria-hidden="true"></span>
+      <p>{{ t.home.featuredBody }}</p>
+      <a class="text-link" href="/{{ loc.prefix }}work.html">{{ t.cta.work }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-paper" aria-labelledby="clients-h">
+  <div class="wrap">
+    {%- set kicker = t.home.clientsKicker %}{% set heading = t.home.clientsHeading %}{% set headingId = "clients-h" %}{% set lead = false %}
+    {% include "partials/section-head.njk" %}
+    {% include "partials/clients.njk" %}
+    <p class="center-note">{{ t.home.clientsNote }}</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="why-h">
+  <div class="wrap">
+    {%- set kicker = t.home.whyKicker %}{% set heading = t.home.whyHeading %}{% set headingId = "why-h" %}{% set lead = false %}
+    {% include "partials/section-head.njk" %}
+    <ol class="numbered-grid">
+      {%- for item in t.home.why %}
+      <li>
+        <span class="num" aria-hidden="true">{{ loop.index | digits(loc.code) }}</span>
+        <h3>{{ item.h }}</h3>
+        <p>{{ item.p }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+{%- set ctaHeading = t.home.ctaHeading %}{% set ctaBody = t.home.ctaBody %}
+{% include "partials/cta-band.njk" %}
+
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": i18n.ar.meta.siteName,
+  "alternateName": i18n.en.meta.siteName,
+  "slogan": t.meta.tagline,
+  "telephone": "+964 780 601 1160",
+  "email": site.email,
+  "address": { "@type": "PostalAddress", "streetAddress": "Karrada Kharij", "addressLocality": "Baghdad", "addressCountry": "IQ" },
+  "sameAs": [site.instagramUrl]
+} | jsonld | safe }}</script>

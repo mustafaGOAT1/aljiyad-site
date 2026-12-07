@@ -1,0 +1,82 @@
+---
+pagination:
+  data: locales
+  size: 1
+  alias: loc
+permalink: "/{{ loc.prefix }}work.html"
+layout: layouts/base.njk
+slug: work.html
+pageKey: work
+eleventyComputed:
+  title: "{{ i18n[loc.code].work.title }}"
+  description: "{{ i18n[loc.code].work.description }}"
+---
+{%- set t = i18n[loc.code] -%}
+{%- set w = t.work -%}
+{%- set kicker = w.kicker %}{% set h1 = w.h1 %}{% set lead = w.lead %}{% set skyline = false %}
+{% include "partials/page-head.njk" %}
+
+<section class="section" aria-labelledby="featured-h">
+  <div class="wrap feature feature-panel">
+    <figure class="mat">
+      {%- set photo = "opening-guests" %}{% set alt = t.img["opening-guests"] %}{% set sizes = "(min-width: 900px) 60vw, 100vw" %}
+      {% include "partials/photo.njk" %}
+      <figcaption>{{ w.featuredCaption }}</figcaption>
+    </figure>
+    <div class="panel pattern">
+      <p class="kicker kicker-light">{{ w.featuredLabel }}</p>
+      <h2 id="featured-h">{{ w.featuredHeading }}</h2>
+      <p class="panel-sub">{{ w.featuredSub }}</p>
+      <span class="divider divider-start" aria-hidden="true"></span>
+      <p>{{ w.featuredBody }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-paper" aria-labelledby="details-h">
+  <div class="wrap">
+    {%- set kicker = false %}{% set heading = w.detailsHeading %}{% set headingId = "details-h" %}{% set lead = false %}
+    {% include "partials/section-head.njk" %}
+    <ul class="photo-grid photo-grid-3">
+      {%- for d in w.details %}
+      <li>
+        <figure class="mat">
+          {%- set photo = d.img %}{% set alt = t.img[d.img] %}{% set sizes = "(min-width: 900px) 30vw, (min-width: 600px) 50vw, 100vw" %}
+          {% include "partials/photo.njk" %}
+          <figcaption><strong>{{ d.h }}</strong> {{ d.p }}</figcaption>
+        </figure>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="archive-h">
+  <div class="wrap">
+    {%- set kicker = false %}{% set heading = w.archiveHeading %}{% set headingId = "archive-h" %}{% set lead = false %}
+    {% include "partials/section-head.njk" %}
+    <ul class="photo-grid photo-grid-2">
+      {%- for item in w.archive %}
+      <li>
+        <figure class="mat">
+          {%- set photo = item.img %}{% set alt = t.img[item.img] %}{% set sizes = "(min-width: 900px) 45vw, 100vw" %}
+          {% include "partials/photo.njk" %}
+          <figcaption>{{ item.cap }}</figcaption>
+        </figure>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section-paper" aria-labelledby="clients-h">
+  <div class="wrap">
+    {%- set kicker = t.home.clientsKicker %}{% set heading = t.home.clientsHeading %}{% set headingId = "clients-h" %}{% set lead = false %}
+    {% include "partials/section-head.njk" %}
+    {% include "partials/clients.njk" %}
+    <p class="center-note">{{ t.home.clientsNote }}</p>
+  </div>
+</section>
+
+{%- set ctaHeading = t.home.ctaHeading %}{% set ctaBody = t.home.ctaBody %}
+{% include "partials/cta-band.njk" %}

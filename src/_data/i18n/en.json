@@ -1,0 +1,453 @@
+{
+  "meta": {
+    "siteName": "Al-Jiyad Company for Organizing Conferences & Events",
+    "shortName": "Al-Jiyad",
+    "tagline": "Organizing worthy of the occasion",
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "langSwitch": "العربية",
+    "langSwitchLabel": "اقرأ هذه الصفحة بالعربية",
+    "homeLabel": "Al-Jiyad, home page",
+    "close": "Close",
+    "navLabel": "Main menu",
+    "footerNav": "Site links"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About us",
+    "services": "Services",
+    "trips": "Cultural trips",
+    "work": "Our work",
+    "contact": "Contact"
+  },
+  "cta": {
+    "call": "Call us",
+    "email": "Email us",
+    "contact": "Contact us",
+    "services": "See our services",
+    "work": "See our work",
+    "trips": "Cultural trips"
+  },
+  "contact": {
+    "phoneLabel": "Phone",
+    "emailLabel": "Email",
+    "addressLabel": "Address",
+    "address": "Karrada Kharij, Baghdad, Iraq",
+    "instagramLabel": "Instagram"
+  },
+  "home": {
+    "title": "Al-Jiyad: conference and event organizers in Baghdad, Iraq",
+    "description": "Baghdad-based company organizing conferences, exhibitions, festivals, opening ceremonies and official events, plus cultural and heritage trips for visitors and delegations.",
+    "h1": "Al-Jiyad Company for Organizing Conferences & Events",
+    "lead": "A trusted partner for government institutions and companies, planning and running their events with precision and discipline, from the first idea to the final report.",
+    "fieldsHeading": "What we organize",
+    "fields": [
+      "Conferences",
+      "Exhibitions",
+      "Festivals",
+      "Opening ceremonies",
+      "Official occasions",
+      "Cultural trips"
+    ],
+    "featuredKicker": "Featured work",
+    "featuredHeading": "Opening of the Al-Tariq Factory, Samarra Pharmaceuticals",
+    "featuredBody": "We organized the factory's opening ceremony to match the project's importance to Iraq's national pharmaceutical industry and the standing of its guests: a guard of honour and flower arch at the entrance, the marquee and guest seating, and the stage, screen and lighting.",
+    "clientsKicker": "Trust we are proud of",
+    "clientsHeading": "Institutions we have been honoured to serve",
+    "clientsNote": "The trust of these institutions is our real record, and we work every day to deserve it.",
+    "whyKicker": "What we add",
+    "whyHeading": "Why Al-Jiyad?",
+    "why": [
+      {
+        "h": "One accountable partner",
+        "p": "You deal with a single coordinator who follows every detail, instead of coordinating dozens of suppliers."
+      },
+      {
+        "h": "Experience with government bodies",
+        "p": "We know the requirements and protocol of official events, and how to host senior officials and delegations."
+      },
+      {
+        "h": "In Baghdad and the provinces",
+        "p": "We have run events inside and outside Baghdad, and bring our team and equipment wherever the event is."
+      },
+      {
+        "h": "A trusted supplier network",
+        "p": "Venues, hotels, equipment and catering companies whose quality we know, at competitive prices."
+      },
+      {
+        "h": "Clear costs",
+        "p": "A detailed, itemised quotation and full commitment to the agreed budget."
+      },
+      {
+        "h": "Follow-up after the event",
+        "p": "A final report and full documentation, ready to build on your success at the next event."
+      }
+    ],
+    "ctaHeading": "We would be glad to hear from you",
+    "ctaBody": "Tell us about your next occasion, and we promise it the care and attention it deserves."
+  },
+  "about": {
+    "title": "About Al-Jiyad Company for Organizing Conferences & Events",
+    "description": "Meet Al-Jiyad of Baghdad: our vision, mission and values, why we chose the name Al-Jiyad, and a word from our managing director.",
+    "kicker": "Introduction",
+    "h1": "About us",
+    "lead": "Al-Jiyad is an Iraqi company based in Baghdad. We organize local and international conferences, exhibitions and festivals, official occasions and opening ceremonies, as well as cultural and heritage trips for visitors, tourists and delegations.",
+    "body": "We give our clients a complete solution under one roof: from the idea, planning and budget, through technical production, hospitality and protocol, to the day of the event and the documentation and final reports afterwards. The client deals with one party responsible for every detail.",
+    "directorHeading": "A word from the managing director",
+    "director": [
+      "Every conference or official occasion carries a message beyond its agenda: it is the face of the host institution, and a picture of its standing and its respect for its guests. Al-Jiyad Company for Organizing Conferences & Events grew from that belief, to be a trusted partner for government institutions and companies in planning and running their events with precision and discipline.",
+      "We have been honoured to work with ministries and national institutions on opening ceremonies and official occasions, and every one has taught us that success is made in the small details: a minute well timed, a seat in the right place, a guest received as they deserve.",
+      "Today we are extending our services to cultural and heritage trips, because Iraq, with thousands of years of heritage, deserves to be shown to its guests at its finest."
+    ],
+    "quote": "Success is made in the small details",
+    "nameHeading": "Why “Al-Jiyad”?",
+    "nameBody": "In Arab heritage the thoroughbred horse stands for nobility, speed and loyalty. The company takes its name and its emblem from these three meanings.",
+    "meanings": [
+      {
+        "h": "Nobility",
+        "p": "In style, taste and respect for custom."
+      },
+      {
+        "h": "Speed",
+        "p": "In responding and delivering on time."
+      },
+      {
+        "h": "Loyalty",
+        "p": "To every commitment we make to our clients."
+      }
+    ],
+    "identityKicker": "Our identity",
+    "identityHeading": "Vision, mission and values",
+    "visionHeading": "Our vision",
+    "vision": "For Al-Jiyad to be the first name Iraqi institutions trust when they want their event held as it deserves.",
+    "missionHeading": "Our mission",
+    "mission": "To organize complete conferences, occasions and cultural and tourism events to high professional and protocol standards, delivered on time and within budget, leaving a good impression on the host and their guests.",
+    "valuesHeading": "Our values",
+    "values": [
+      {
+        "h": "Precision",
+        "p": "We plan every minute and review every detail before the day, leaving nothing to improvisation."
+      },
+      {
+        "h": "Commitment",
+        "p": "A date is a promise, and the agreed budget does not change without the client's approval."
+      },
+      {
+        "h": "Dignity and protocol",
+        "p": "We observe official custom in reception, seating, introductions and the order of speeches."
+      },
+      {
+        "h": "Transparency",
+        "p": "Detailed quotations, clear reports and no hidden costs."
+      },
+      {
+        "h": "Creativity",
+        "p": "Ideas in design and staging that give every event its own character."
+      },
+      {
+        "h": "Discretion and security",
+        "p": "We protect our clients' privacy and work in coordination with the relevant security bodies."
+      }
+    ],
+    "teamLine": "We work as one team with the host institution: the success of your event is the measure of ours.",
+    "cardHeading": "Company profile",
+    "card": [
+      {
+        "k": "Registered name",
+        "v": "Al-Jiyad Company for Organizing Local & International Exhibitions, Conferences and Festivals"
+      },
+      {
+        "k": "Legal form",
+        "v": "Limited Liability Company"
+      },
+      {
+        "k": "Head office",
+        "v": "Karrada Kharij, Baghdad"
+      },
+      {
+        "k": "Registered with",
+        "v": "Baghdad Chamber of Commerce and the Federation of Iraqi Chambers of Commerce"
+      }
+    ]
+  },
+  "services": {
+    "title": "Services: conferences, exhibitions and opening ceremonies | Al-Jiyad",
+    "description": "Organizing conferences, exhibitions, festivals, opening ceremonies and official occasions in Iraq, with production, hospitality, transport and registration under one management.",
+    "kicker": "Services",
+    "h1": "Events we organize",
+    "lead": "We organize official and public events through every stage, from planning until the curtain falls.",
+    "events": [
+      {
+        "h": "Conferences, seminars and workshops",
+        "p": "Government, scientific and economic conferences, local and international, from invitations to final recommendations.",
+        "tags": [
+          "Session management",
+          "Speaker reception",
+          "Simultaneous interpretation"
+        ]
+      },
+      {
+        "h": "Local and international exhibitions",
+        "p": "Floor planning, stand building and hall preparation, and management of exhibitors and visitors.",
+        "tags": [
+          "Stand design",
+          "Exhibitor registration",
+          "Visitor management"
+        ]
+      },
+      {
+        "h": "Festivals",
+        "p": "Cultural, artistic and national festivals, with their programmes, performances, audiences and closing ceremonies.",
+        "tags": [
+          "Artistic programme",
+          "Audience management",
+          "Closing ceremony"
+        ]
+      },
+      {
+        "h": "Opening and inauguration ceremonies",
+        "p": "Openings of factories, projects and buildings with official ceremonies worthy of the occasion and its guests.",
+        "tags": [
+          "Ribbon cutting",
+          "Official speeches",
+          "Guided tour"
+        ]
+      },
+      {
+        "h": "Official and national occasions",
+        "p": "National celebrations, award ceremonies, and signings of agreements and memoranda of understanding.",
+        "tags": [
+          "Award ceremonies",
+          "Signing ceremonies",
+          "Shields and certificates"
+        ]
+      },
+      {
+        "h": "Protocol and VIP guests",
+        "p": "Receiving and escorting officials and delegations according to official custom, and preparing VIP lounges.",
+        "tags": [
+          "Seating plans",
+          "Escorting",
+          "Reception lounges"
+        ]
+      }
+    ],
+    "supportHeading": "Supporting services",
+    "supportLead": "Everything an event needs, under one management and one standard of quality.",
+    "support": [
+      {
+        "h": "Technical production",
+        "p": "Stage and platform design, sound and lighting systems, giant screens and backdrops.",
+        "tags": [
+          "Stage and platform",
+          "Sound and lighting",
+          "Screens"
+        ]
+      },
+      {
+        "h": "Visual identity and print",
+        "p": "One visual identity for each event: invitations, banners, stage backdrops, cards and souvenirs.",
+        "tags": [
+          "Invitations",
+          "Banners",
+          "Shields and gifts"
+        ]
+      },
+      {
+        "h": "Media coverage and documentation",
+        "p": "Photography and video, live streaming, media coordination, and a closing film of the event.",
+        "tags": [
+          "Photo and video",
+          "Live streaming",
+          "Media coordination"
+        ]
+      },
+      {
+        "h": "Hospitality and catering",
+        "p": "Coffee breaks, official banquets and VIP hospitality, to the highest standards of quality and hygiene.",
+        "tags": [
+          "Coffee breaks",
+          "Official banquets",
+          "Delegation hospitality"
+        ]
+      },
+      {
+        "h": "Transport, accommodation and logistics",
+        "p": "Guest and delegation transport, hotel bookings, airport reception, and movement management on the day.",
+        "tags": [
+          "Delegation transport",
+          "Hotel bookings",
+          "Airport reception"
+        ]
+      },
+      {
+        "h": "Registration and attendance",
+        "p": "Sending invitations and confirming attendance, entry passes, registration desks and attendance statistics.",
+        "tags": [
+          "Invitations",
+          "Entry passes",
+          "Attendance reports"
+        ]
+      }
+    ],
+    "methodKicker": "Our method",
+    "methodHeading": "From the idea to the final report",
+    "methodLead": "Six clear stages we follow for every event, so the host always knows where the work stands.",
+    "steps": [
+      {
+        "h": "Listening and understanding",
+        "p": "We sit with the host to understand the event's goals, its guests and its official character."
+      },
+      {
+        "h": "Planning and budget",
+        "p": "A written plan, a timetable and a detailed quotation for approval."
+      },
+      {
+        "h": "Design and preparation",
+        "p": "Visual identity, venue booking, supplier contracts and printed materials."
+      },
+      {
+        "h": "Coordination and rehearsal",
+        "p": "Coordination meetings and a full on-site rehearsal before the day."
+      },
+      {
+        "h": "Event day",
+        "p": "A field team led by one accountable coordinator manages every detail, moment by moment."
+      },
+      {
+        "h": "Evaluation and report",
+        "p": "An illustrated final report with statistics, observations and recommendations."
+      }
+    ],
+    "receiveHeading": "What our clients receive",
+    "receive": [
+      "A written plan and a clear timetable",
+      "A detailed quotation with no hidden costs",
+      "One accountable coordinator in direct contact with you",
+      "A full rehearsal before the event",
+      "Professional photos and video of the event",
+      "A final report with results and recommendations"
+    ]
+  },
+  "trips": {
+    "title": "Cultural and heritage trips in Iraq | Al-Jiyad",
+    "description": "Organized trips to Babylon, Ur and Samarra, heritage tours of Baghdad, cultural programmes for official delegations, and visits to holy shrines, comfortable and safe.",
+    "kicker": "Cultural tourism",
+    "h1": "Cultural and heritage trips",
+    "lead": "Iraq is an open-air museum thousands of years deep. We prepare organized trips for its guests that bring together knowledge, comfort and safety.",
+    "landmarks": [
+      "The Malwiya of Samarra",
+      "The Ishtar Gate",
+      "The Ziggurat of Ur"
+    ],
+    "programsHeading": "Our programmes",
+    "programs": [
+      {
+        "h": "Archaeological and heritage sites",
+        "p": "Organized visits to Babylon, Ur, Samarra and other monuments of Mesopotamian civilisation, with specialist guides."
+      },
+      {
+        "h": "Programmes for official delegations",
+        "p": "Cultural and tourism programmes alongside conferences and official visits, introducing guests to Iraq and its history."
+      },
+      {
+        "h": "Heritage tours of Baghdad",
+        "p": "Museums, Al-Mutanabbi Street, the traditional markets and the capital's historic landmarks."
+      },
+      {
+        "h": "Religious tourism",
+        "p": "Visits to the holy shrines, comfortably organized with respect for the sanctity of the place and the visitor's ease."
+      }
+    ],
+    "includesHeading": "What our trips include",
+    "includes": [
+      "Comfortable, safe transport",
+      "Specialist tour guides",
+      "Accommodation and meals",
+      "Coordination with the relevant authorities",
+      "Safety measures and escorts",
+      "Photo documentation of the trip"
+    ],
+    "ctaHeading": "Plan your trip with us",
+    "ctaBody": "Tell us the number of guests, the length of stay and the places you would like to see, and we will prepare a complete programme."
+  },
+  "work": {
+    "title": "Our work: opening ceremonies and conferences by Al-Jiyad",
+    "description": "Examples of events Al-Jiyad has organized for government bodies and national institutions, including the opening of the Al-Tariq Factory of Samarra Pharmaceuticals.",
+    "kicker": "Track record",
+    "h1": "Our work",
+    "lead": "Examples of events we have been honoured to organize for government bodies and national institutions.",
+    "featuredLabel": "Featured work",
+    "featuredHeading": "Opening of the Al-Tariq Factory",
+    "featuredSub": "Samarra Pharmaceuticals",
+    "featuredBody": "Organizing the factory's opening ceremony to match the project's importance to the national pharmaceutical industry and the standing of its guests.",
+    "featuredCaption": "The official opening ceremony, attended by senior officials",
+    "detailsHeading": "Details of the organization",
+    "details": [
+      {
+        "h": "Reception",
+        "p": "Guard of honour and flower arch at the entrance",
+        "img": "reception-arch"
+      },
+      {
+        "h": "Ceremony hall",
+        "p": "Marquee and guest seating",
+        "img": "ceremony-hall"
+      },
+      {
+        "h": "Stage",
+        "p": "Platform, screen and lighting",
+        "img": "stage-screen"
+      }
+    ],
+    "archiveHeading": "From our archive",
+    "archive": [
+      {
+        "cap": "A conference hall set with the official platform",
+        "img": "conference-hall"
+      },
+      {
+        "cap": "VIP seating in front of the platform",
+        "img": "vip-row"
+      },
+      {
+        "cap": "The Al-Jiyad team at an opening ceremony",
+        "img": "team-stage"
+      },
+      {
+        "cap": "Our field organizing team",
+        "img": "team-field"
+      }
+    ]
+  },
+  "contactPage": {
+    "title": "Contact Al-Jiyad Company for Organizing Conferences & Events",
+    "description": "Contact Al-Jiyad in Karrada Kharij, Baghdad: phone 0780 601 1160, email and Instagram, to organize your next conference, occasion or trip.",
+    "kicker": "Get in touch",
+    "h1": "We would be glad to hear from you",
+    "lead": "For a quotation, or to ask about a conference, occasion or trip, call or email us, or visit our office in Baghdad.",
+    "instagramNote": "Photos of our events and our latest news"
+  },
+  "img": {
+    "logo": "Al-Jiyad logo: a golden horse and the words Al-Jiyad for Organizing Conferences and Events",
+    "skyline": "Line drawing of Iraqi landmarks: the Ziggurat of Ur, the Ishtar Gate and the Malwiya of Samarra",
+    "opening-guests": "Senior officials standing at the opening ceremony of the Al-Tariq Factory, Samarra Pharmaceuticals",
+    "reception-arch": "A red carpet between gold stanchions leading to an arch of white flowers at the ceremony entrance",
+    "ceremony-hall": "A marquee with a white draped ceiling, chandeliers and rows of white guest chairs",
+    "stage-screen": "The ceremony stage with a large screen showing the Al-Jiyad logo",
+    "conference-hall": "A conference hall with an official platform, Iraqi flags and rows of white seats",
+    "vip-row": "Rows of VIP seats in front of the platform in a large hall",
+    "team-stage": "The Al-Jiyad team in uniform on stage at an opening ceremony",
+    "team-field": "The field organizing team in uniform outdoors"
+  },
+  "footer": {
+    "legal": "Al-Jiyad Company for Organizing Local & International Exhibitions, Conferences and Festivals, Limited Liability Company",
+    "rights": "All rights reserved"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "h1": "We couldn't find this page",
+    "body": "The link may have changed. You can go back to the home page or contact us directly.",
+    "home": "Back to the home page"
+  }
+}

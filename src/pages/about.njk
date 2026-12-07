@@ -1,0 +1,86 @@
+---
+pagination:
+  data: locales
+  size: 1
+  alias: loc
+permalink: "/{{ loc.prefix }}about.html"
+layout: layouts/base.njk
+slug: about.html
+pageKey: about
+eleventyComputed:
+  title: "{{ i18n[loc.code].about.title }}"
+  description: "{{ i18n[loc.code].about.description }}"
+---
+{%- set t = i18n[loc.code] -%}
+{%- set a = t.about -%}
+{%- set kicker = a.kicker %}{% set h1 = a.h1 %}{% set lead = a.lead %}{% set skyline = false %}
+{% include "partials/page-head.njk" %}
+
+<section class="section" aria-labelledby="director-h">
+  <div class="wrap prose-grid">
+    <p class="intro">{{ a.body }}</p>
+    <div class="letter">
+      <h2 id="director-h">{{ a.directorHeading }}</h2>
+      <span class="divider divider-start" aria-hidden="true"></span>
+      {%- for para in a.director %}
+      <p>{{ para }}</p>
+      {%- endfor %}
+      <p class="pull-quote">{{ a.quote }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-paper" aria-labelledby="name-h">
+  <div class="wrap name-grid">
+    <img class="horse" src="/assets/img/horse-gold-320.webp" srcset="/assets/img/horse-gold-320.webp 320w, /assets/img/horse-gold-404.webp 404w" sizes="(min-width: 900px) 300px, 60vw" width="404" height="354" alt="" loading="lazy" decoding="async">
+    <div>
+      <h2 id="name-h">{{ a.nameHeading }}</h2>
+      <span class="divider divider-start" aria-hidden="true"></span>
+      <p>{{ a.nameBody }}</p>
+      <dl class="meanings">
+        {%- for m in a.meanings %}
+        <div><dt>{{ m.h }}</dt><dd>{{ m.p }}</dd></div>
+        {%- endfor %}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="identity-h">
+  <div class="wrap">
+    {%- set kicker = a.identityKicker %}{% set heading = a.identityHeading %}{% set headingId = "identity-h" %}{% set lead = false %}
+    {% include "partials/section-head.njk" %}
+    <div class="pair">
+      <div class="card">
+        <h3>{{ a.visionHeading }}</h3>
+        <p>{{ a.vision }}</p>
+      </div>
+      <div class="card">
+        <h3>{{ a.missionHeading }}</h3>
+        <p>{{ a.mission }}</p>
+      </div>
+    </div>
+    <h3 class="sub-head">{{ a.valuesHeading }}</h3>
+    <ul class="card-grid">
+      {%- for v in a.values %}
+      <li class="card"><h4>{{ v.h }}</h4><p>{{ v.p }}</p></li>
+      {%- endfor %}
+    </ul>
+    <p class="center-note">{{ a.teamLine }}</p>
+  </div>
+</section>
+
+<section class="section section-paper" aria-labelledby="card-h">
+  <div class="wrap narrow">
+    <h2 id="card-h" class="center">{{ a.cardHeading }}</h2>
+    <span class="divider" aria-hidden="true"></span>
+    <dl class="profile">
+      {%- for row in a.card %}
+      <div><dt>{{ row.k }}</dt><dd>{{ row.v }}</dd></div>
+      {%- endfor %}
+    </dl>
+  </div>
+</section>
+
+{%- set ctaHeading = t.home.ctaHeading %}{% set ctaBody = t.home.ctaBody %}
+{% include "partials/cta-band.njk" %}

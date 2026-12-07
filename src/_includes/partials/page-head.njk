@@ -1,0 +1,12 @@
+{#- Navy page header for inner pages. Set: kicker, h1, lead; skyline = true adds the landmarks band. -#}
+<section class="page-head pattern{% if skyline %} has-skyline{% endif %}">
+  <div class="wrap page-head-inner">
+    <p class="kicker kicker-light">{{ kicker }}</p>
+    <h1>{{ h1 }}</h1>
+    <span class="divider" aria-hidden="true"></span>
+    {%- if lead %}<p class="page-lead">{{ lead }}</p>{% endif %}
+  </div>
+  {%- if skyline %}
+  <img class="skyline" src="/assets/img/skyline-1020.webp" srcset="/assets/img/skyline-1020.webp 1020w, /assets/img/skyline-2040.webp 2040w" sizes="(min-width: 1100px) 1020px, 100vw" width="2040" height="543" alt="{{ t.img.skyline }}" loading="lazy" decoding="async">
+  {%- endif %}
+</section>

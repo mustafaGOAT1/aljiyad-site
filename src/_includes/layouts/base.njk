@@ -1,0 +1,47 @@
+{%- set t = i18n[loc.code] -%}
+{%- set other = locales[1] if loc.code == "ar" else locales[0] -%}
+<!doctype html>
+<html lang="{{ loc.code }}" dir="{{ loc.dir }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+{%- if noindex %}
+<meta name="robots" content="noindex">
+{%- endif %}
+<meta name="theme-color" content="#1B355C">
+<link rel="icon" href="/assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+{%- if site.url and not noindex %}
+<link rel="canonical" href="{{ site.url }}/{{ loc.prefix }}{{ slug }}">
+{%- for l in locales %}
+<link rel="alternate" hreflang="{{ l.code }}" href="{{ site.url }}/{{ l.prefix }}{{ slug }}">
+{%- endfor %}
+<link rel="alternate" hreflang="x-default" href="{{ site.url }}/{{ slug }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ t.meta.siteName }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ site.url }}/{{ loc.prefix }}{{ slug }}">
+<meta property="og:locale" content="{{ loc.ogLocale }}">
+<meta property="og:image" content="{{ site.url }}/assets/icon-512.png">
+{%- endif %}
+<link rel="preload" href="/assets/fonts/{{ 'plex-arabic-400' if loc.code == 'ar' else 'plex-latin-400' }}.woff2" as="font" type="font/woff2" crossorigin>
+{%- if pageKey == "home" %}
+<link rel="preload" as="image" href="/assets/img/logo-light-480.webp" imagesrcset="{{ '/assets/img/logo-light-480.webp' | url }} 480w, {{ '/assets/img/logo-light-960.webp' | url }} 960w" imagesizes="(min-width: 700px) 440px, 80vw" fetchpriority="high">
+{%- endif %}
+<link rel="stylesheet" href="/assets/css/site.css?v={{ 'css/site.css' | assetHash }}">
+<script type="module" src="/assets/js/site.js?v={{ 'js/site.js' | assetHash }}"></script>
+<noscript><link rel="stylesheet" href="/assets/css/nojs.css?v={{ 'css/nojs.css' | assetHash }}"></noscript>
+</head>
+<body>
+<a class="skip-link" href="#main">{{ t.meta.skip }}</a>
+{% include "partials/header.njk" %}
+<main id="main" tabindex="-1">
+{{ content | safe }}
+</main>
+{% include "partials/footer.njk" %}
+</body>
+</html>

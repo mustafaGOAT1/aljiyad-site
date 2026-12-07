@@ -1,0 +1,8 @@
+{#- Section heading in the brochure's style: gold kicker, Amiri title, letterhead divider.
+    Set before including: kicker (optional), heading, headingId, lead (optional). -#}
+<div class="section-head">
+  {%- if kicker %}<p class="kicker">{{ kicker }}</p>{% endif %}
+  <h2 id="{{ headingId }}">{{ heading }}</h2>
+  <span class="divider" aria-hidden="true"></span>
+  {%- if lead %}<p class="section-lead">{{ lead }}</p>{% endif %}
+</div>

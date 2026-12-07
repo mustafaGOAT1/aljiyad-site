@@ -1,0 +1,28 @@
+---
+permalink: /404.html
+layout: layouts/base.njk
+slug: ""
+pageKey: notfound
+noindex: true
+loc:
+  code: ar
+  dir: rtl
+  prefix: ""
+  ogLocale: ar_IQ
+eleventyComputed:
+  title: "{{ i18n.ar.notFound.title }} | Page not found"
+  description: "{{ i18n.ar.notFound.body }} {{ i18n.en.notFound.body }}"
+---
+{%- set t = i18n.ar -%}
+<section class="page-head pattern">
+  <div class="wrap page-head-inner">
+    <h1>{{ t.notFound.h1 }}</h1>
+    <span class="divider" aria-hidden="true"></span>
+    <p class="page-lead">{{ t.notFound.body }}</p>
+    <p class="page-lead" lang="en" dir="ltr">{{ i18n.en.notFound.body }}</p>
+    <div class="actions actions-center">
+      <a class="btn btn-gold" href="/">{{ t.notFound.home }}</a>
+      <a class="btn btn-outline-light" href="/en/" lang="en">{{ i18n.en.notFound.home }}</a>
+    </div>
+  </div>
+</section>

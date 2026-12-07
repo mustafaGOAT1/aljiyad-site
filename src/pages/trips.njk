@@ -1,0 +1,54 @@
+---
+pagination:
+  data: locales
+  size: 1
+  alias: loc
+permalink: "/{{ loc.prefix }}trips.html"
+layout: layouts/base.njk
+slug: trips.html
+pageKey: trips
+eleventyComputed:
+  title: "{{ i18n[loc.code].trips.title }}"
+  description: "{{ i18n[loc.code].trips.description }}"
+---
+{%- set t = i18n[loc.code] -%}
+{%- set tr = t.trips -%}
+{%- set kicker = tr.kicker %}{% set h1 = tr.h1 %}{% set lead = tr.lead %}{% set skyline = true %}
+{% include "partials/page-head.njk" %}
+
+<section class="section section-tight" aria-label="{{ tr.h1 }}">
+  <div class="wrap">
+    <ul class="landmarks">
+      {%- for l in tr.landmarks %}
+      <li>{{ l }}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section-paper" aria-labelledby="programs-h">
+  <div class="wrap">
+    {%- set kicker = false %}{% set heading = tr.programsHeading %}{% set headingId = "programs-h" %}{% set lead = false %}
+    {% include "partials/section-head.njk" %}
+    <ul class="card-grid card-grid-2">
+      {%- for p in tr.programs %}
+      <li class="card"><h3>{{ p.h }}</h3><p>{{ p.p }}</p></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="includes-h">
+  <div class="wrap narrow">
+    <h2 id="includes-h" class="center">{{ tr.includesHeading }}</h2>
+    <span class="divider" aria-hidden="true"></span>
+    <ul class="checklist">
+      {%- for i in tr.includes %}
+      <li>{{ i }}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+{%- set ctaHeading = tr.ctaHeading %}{% set ctaBody = tr.ctaBody %}
+{% include "partials/cta-band.njk" %}

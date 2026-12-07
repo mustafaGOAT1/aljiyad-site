@@ -1,0 +1,13 @@
+{#- Closing call to action on navy. Set ctaHeading and ctaBody before including. -#}
+<section class="cta-band pattern" aria-labelledby="cta-h">
+  <div class="wrap cta-row">
+    <div>
+      <h2 id="cta-h">{{ ctaHeading }}</h2>
+      <p>{{ ctaBody }}</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-gold" href="{{ site.phoneHref }}">{{ t.cta.call | nbsp }}&nbsp;<span dir="ltr">{{ site.phoneDisplay }}</span></a>
+      <a class="btn btn-outline-light" href="mailto:{{ site.email }}">{{ t.cta.email }}</a>
+    </div>
+  </div>
+</section>

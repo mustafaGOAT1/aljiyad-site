@@ -1,0 +1,41 @@
+---
+pagination:
+  data: locales
+  size: 1
+  alias: loc
+permalink: "/{{ loc.prefix }}contact.html"
+layout: layouts/base.njk
+slug: contact.html
+pageKey: contact
+eleventyComputed:
+  title: "{{ i18n[loc.code].contactPage.title }}"
+  description: "{{ i18n[loc.code].contactPage.description }}"
+---
+{%- set t = i18n[loc.code] -%}
+{%- set c = t.contactPage -%}
+{%- set kicker = c.kicker %}{% set h1 = c.h1 %}{% set lead = c.lead %}{% set skyline = false %}
+{% include "partials/page-head.njk" %}
+
+<section class="section" aria-label="{{ c.h1 }}">
+  <div class="wrap contact-cards">
+    <div class="contact-card">
+      <span class="contact-label">{{ t.contact.phoneLabel }}</span>
+      <a class="contact-value" href="{{ site.phoneHref }}" dir="ltr">{{ site.phoneDisplay }}</a>
+      <a class="btn btn-navy contact-btn" href="{{ site.phoneHref }}" aria-label="{{ t.cta.call }} {{ site.phoneDisplay }}">{{ t.cta.call | nbsp }}</a>
+    </div>
+    <div class="contact-card">
+      <span class="contact-label">{{ t.contact.emailLabel }}</span>
+      <a class="contact-value" href="mailto:{{ site.email }}" dir="ltr">{{ site.email }}</a>
+      <a class="btn btn-navy contact-btn" href="mailto:{{ site.email }}">{{ t.cta.email }}</a>
+    </div>
+    <div class="contact-card">
+      <span class="contact-label">{{ t.contact.instagramLabel }}</span>
+      <a class="contact-value" href="{{ site.instagramUrl }}" rel="noopener" dir="ltr">@{{ site.instagram }}</a>
+      <span class="contact-note">{{ c.instagramNote }}</span>
+    </div>
+    <div class="contact-card">
+      <span class="contact-label">{{ t.contact.addressLabel }}</span>
+      <span class="contact-value">{{ t.contact.address }}</span>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,27 @@
+{
+  "name": "aljiyad-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Al-Jiyad Company for Organizing Conferences and Events: company website (Arabic + English, static)",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "eleventy",
+    "serve": "node scripts/serve.mjs",
+    "validate:data": "node scripts/validate-data.mjs",
+    "lint:html": "html-validate \"_site/**/*.html\"",
+    "test": "playwright test",
+    "ci": "npm run validate:data && npm run build && npm run lint:html && npm test"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource/amiri": "^5.3.1",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "@playwright/test": "^1.65.2",
+    "html-validate": "^11.27.0"
+  }
+}

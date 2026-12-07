@@ -1,0 +1,19 @@
+<header class="site-header pattern">
+  <div class="wrap header-row">
+    <a class="brand" href="/{{ loc.prefix }}">
+      <img src="/assets/img/logo-light-480.webp" width="480" height="198" alt="{{ t.meta.homeLabel }}">
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-label-open="{{ t.meta.menu }}" data-label-close="{{ t.meta.close }}">
+      <span class="menu-bars" aria-hidden="true"></span>
+      <span class="menu-toggle-label">{{ t.meta.menu }}</span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="{{ t.meta.navLabel }}">
+      <ul class="nav-list">
+        {%- for item in nav %}
+        <li><a href="/{{ loc.prefix }}{{ item.slug }}"{% if item.slug == slug %} aria-current="page"{% endif %}>{{ t.nav[item.key] }}</a></li>
+        {%- endfor %}
+      </ul>
+      <a class="lang-switch" href="/{{ other.prefix }}{{ slug }}" hreflang="{{ other.code }}" lang="{{ other.code }}" title="{{ t.meta.langSwitchLabel }}">{{ t.meta.langSwitch }}</a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,3 @@
+{#- Responsive event photo. Set: photo (name in photos.js), alt, sizes (optional). -#}
+{%- set p = photos[photo] -%}
+<img src="/assets/img/{{ photo }}-{{ p.sizes[0] }}.webp" srcset="{% for w in p.sizes %}/assets/img/{{ photo }}-{{ w }}.webp {{ w }}w{% if not loop.last %}, {% endif %}{% endfor %}" sizes="{{ sizes or '(min-width: 900px) 50vw, 100vw' }}" width="{{ p.w }}" height="{{ p.h }}" alt="{{ alt }}" loading="lazy" decoding="async">
