@@ -13,7 +13,7 @@ eleventyComputed:
 ---
 {%- set t = i18n[loc.code] -%}
 {%- set w = t.work -%}
-{%- set kicker = w.kicker %}{% set h1 = w.h1 %}{% set lead = w.lead %}{% set skyline = false %}
+{%- set kicker = false %}{% set h1 = w.h1 %}{% set lead = w.lead %}{% set skyline = false %}
 {% include "partials/page-head.njk" %}
 
 <section class="section" aria-labelledby="featured-h">
@@ -71,7 +71,7 @@ eleventyComputed:
 
 <section class="section section-paper" aria-labelledby="clients-h">
   <div class="wrap">
-    {%- set kicker = t.home.clientsKicker %}{% set heading = t.home.clientsHeading %}{% set headingId = "clients-h" %}{% set lead = false %}
+    {%- set kicker = false %}{% set heading = t.home.clientsHeading %}{% set headingId = "clients-h" %}{% set lead = false %}
     {% include "partials/section-head.njk" %}
     {% include "partials/clients.njk" %}
     <p class="center-note">{{ t.home.clientsNote }}</p>

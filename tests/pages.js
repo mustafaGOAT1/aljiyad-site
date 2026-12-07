@@ -13,6 +13,15 @@ export const CONTACT = {
   instagram: "https://www.instagram.com/aljiyad_events/",
   facebook: "https://www.facebook.com/profile.php?id=61593617699672",
 };
+// Show every scroll-revealed section and wait until all entrance motion has finished.
+export async function settle(page) {
+  await page.evaluate(async () => {
+    document.querySelectorAll('[data-state="hidden"]').forEach((el) => (el.dataset.state = "shown"));
+    await new Promise(requestAnimationFrame);
+    await Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {})));
+  });
+}
+
 export const VIEWPORTS = [
   { width: 320, height: 640 },
   { width: 375, height: 812 },

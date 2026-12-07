@@ -13,7 +13,7 @@ eleventyComputed:
 ---
 {%- set t = i18n[loc.code] -%}
 {%- set s = t.services -%}
-{%- set kicker = s.kicker %}{% set h1 = s.h1 %}{% set lead = s.lead %}{% set skyline = false %}
+{%- set kicker = false %}{% set h1 = s.h1 %}{% set lead = s.lead %}{% set skyline = false %}
 {% include "partials/page-head.njk" %}
 
 <section class="section" aria-label="{{ s.h1 }}">
@@ -34,9 +34,9 @@ eleventyComputed:
   <div class="wrap">
     {%- set kicker = false %}{% set heading = s.supportHeading %}{% set headingId = "support-h" %}{% set lead = s.supportLead %}
     {% include "partials/section-head.njk" %}
-    <ul class="card-grid card-grid-2">
+    <ul class="ruled">
       {%- for e in s.support %}
-      <li class="card">
+      <li>
         <h3>{{ e.h }}</h3>
         <p>{{ e.p }}</p>
         <ul class="tags">{% for tag in e.tags %}<li>{{ tag }}</li>{% endfor %}</ul>

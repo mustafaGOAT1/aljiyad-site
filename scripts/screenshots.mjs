@@ -20,6 +20,12 @@ for (const lang of ["", "en/"]) {
       await page.evaluate(() => document.querySelectorAll('img[loading="lazy"]').forEach((i) => (i.loading = "eager")));
       await page.waitForLoadState("networkidle");
       await page.evaluate(() => document.fonts.ready);
+      // Full-page shots never scroll, so bring in the scroll-revealed sections and let all motion finish.
+      await page.evaluate(async () => {
+        document.querySelectorAll('[data-state="hidden"]').forEach((el) => (el.dataset.state = "shown"));
+        await new Promise(requestAnimationFrame);
+        await Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {})));
+      });
       const name = `${lang ? "en" : "ar"}-${(p || "index").replace(".html", "")}-${width}.png`;
       await page.screenshot({ path: `${out}/${name}`, fullPage: true });
       await page.close();

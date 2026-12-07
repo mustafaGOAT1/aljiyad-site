@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { jsonld, digits } from "../eleventy.config.js";
+import { settle } from "./pages.js";
 
 test.describe("mobile menu", () => {
   test.use({ viewport: { width: 375, height: 812 } });
@@ -79,11 +80,86 @@ test("Arabic content has no PDF presentation forms or Persian look-alike letters
   expect(ar).not.toMatch(/[ﭐ-﷿ﹰ-﻿یھک]/);
 });
 
-test("reduced motion: no transitions on buttons", async ({ browser }) => {
+// Pressed-state transform of the first hero button, read while the mouse is held down on it.
+async function pressedTransform(page) {
+  const btn = page.locator(".hero .btn").first();
+  await btn.hover();
+  await page.mouse.down();
+  await page.waitForTimeout(250);
+  const t = await btn.evaluate((el) => getComputedStyle(el).transform);
+  await page.mouse.move(2, 2); // release away from the button so the press does not become a click
+  await page.mouse.up();
+  return t;
+}
+
+test("buttons squeeze on press (feedback) and underline on hover (not colour alone)", async ({ page }) => {
+  await page.goto("");
+  await settle(page);
+  expect(await pressedTransform(page)).toMatch(/^matrix\(0\.97/);
+  const btn = page.locator(".hero .btn").first();
+  await btn.hover();
+  expect(await btn.evaluate((el) => getComputedStyle(el).textDecorationLine)).toContain("underline");
+});
+
+test("reduced motion: no squeeze, no hero entrance, no travel on revealed sections", async ({ browser }) => {
   const ctx = await browser.newContext({ reducedMotion: "reduce" });
   const page = await ctx.newPage();
   await page.goto("");
-  const duration = await page.locator(".btn").first().evaluate((el) => getComputedStyle(el).transitionDuration);
-  expect(duration).toMatch(/^0s/);
+  expect(await pressedTransform(page)).toMatch(/^(none|matrix\(1, 0, 0, 1, 0, 0\))$/);
+  expect(await page.locator(".hero-logo").evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
+  const hidden = page.locator('[data-state="hidden"]').first();
+  await expect(hidden).toHaveCount(1);
+  expect(await hidden.evaluate((el) => {
+    const target = el.dataset.reveal === "stagger" ? el.firstElementChild : el;
+    return getComputedStyle(target).transform;
+  })).toMatch(/^(none|matrix\(1, 0, 0, 1, 0, 0\))$/);
   await ctx.close();
+});
+
+test("home hero plays its entrance once, without blocking the buttons", async ({ page }) => {
+  await page.goto("");
+  expect(await page.locator(".hero-logo").evaluate((el) => getComputedStyle(el).animationName)).toBe("rise");
+  await page.locator(".hero .btn").first().click({ trial: true, timeout: 1500 });
+});
+
+test.describe("scroll reveal", () => {
+  test("below-the-fold sections start hidden, arrive when scrolled to, and none stay hidden", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("services.html");
+    const pending = page.locator('[data-state="hidden"]');
+    expect(await pending.count()).toBeGreaterThan(2);
+    // Nothing visible at load is ever hidden.
+    const hiddenAboveFold = await page.evaluate(() => [...document.querySelectorAll('[data-state="hidden"]')].filter((el) => el.getBoundingClientRect().top < innerHeight).length);
+    expect(hiddenAboveFold).toBe(0);
+    for (let y = 0; y < 12; y++) {
+      await page.mouse.wheel(0, 700);
+      await page.waitForTimeout(120);
+    }
+    await expect(pending).toHaveCount(0);
+  });
+
+  test("stagger gaps shrink, so a group moves as one wave", async ({ page }) => {
+    await page.goto("services.html");
+    const delays = await page.locator(".steps > li").evaluateAll((lis) => lis.map((li) => parseInt(li.style.getPropertyValue("--d"))));
+    const gaps = delays.slice(1).map((d, i) => d - delays[i]);
+    expect(gaps.length).toBe(5);
+    for (let i = 1; i < gaps.length; i++) expect(gaps[i]).toBeLessThanOrEqual(gaps[i - 1]);
+    expect(delays.at(-1)).toBeLessThanOrEqual(320);
+  });
+
+  test("keyboard focus reveals a pending section at once", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("");
+    await expect(page.locator('.cta-row[data-state="hidden"]')).toHaveCount(1);
+    await page.locator(".cta-row a").first().focus();
+    await expect(page.locator('.cta-row[data-state="hidden"]')).toHaveCount(0);
+  });
+
+  test("without JavaScript nothing is hidden", async ({ browser }) => {
+    const ctx = await browser.newContext({ javaScriptEnabled: false });
+    const page = await ctx.newPage();
+    await page.goto("services.html");
+    await expect(page.locator("[data-state]")).toHaveCount(0);
+    await ctx.close();
+  });
 });

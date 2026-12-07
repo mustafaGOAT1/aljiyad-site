@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { PAGES, VIEWPORTS, CONTACT } from "./pages.js";
+import { PAGES, VIEWPORTS, CONTACT, settle } from "./pages.js";
 
 // Console errors include CSP violations, so this also proves nothing loads from outside.
 function watchErrors(page) {
@@ -58,9 +58,10 @@ for (const p of PAGES) {
       });
     }
 
-    test("axe: no WCAG 2.2 A/AA violations", async ({ page }) => {
+    test("axe: no WCAG 2.2 A/AA violations (all sections revealed, motion settled)", async ({ page }) => {
       await page.goto(p.path);
       await page.evaluate(() => document.fonts.ready);
+      await settle(page);
       const { violations } = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
         .analyze();

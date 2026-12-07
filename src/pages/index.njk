@@ -22,8 +22,8 @@ eleventyComputed:
     <p class="tagline">{{ t.meta.tagline }}</p>
     <p class="hero-lead">{{ t.home.lead }}</p>
     <div class="actions actions-center">
-      <a class="btn btn-gold" href="/{{ loc.prefix }}contact.html">{{ t.cta.contact }}</a>
-      <a class="btn btn-outline-light" href="/{{ loc.prefix }}services.html">{{ t.cta.services }}</a>
+      <a class="btn btn-gold" href="/{{ loc.prefix }}contact.html">{{ t.cta.quote }}</a>
+      <a class="btn btn-outline-light" href="{{ site.phoneHref }}">{{ t.cta.call | nbsp }}&nbsp;<span dir="ltr">{{ site.phoneDisplay }}</span></a>
     </div>
     <h2 class="visually-hidden">{{ t.home.fieldsHeading }}</h2>
     <ul class="fields">
@@ -53,7 +53,7 @@ eleventyComputed:
 
 <section class="section section-paper" aria-labelledby="clients-h">
   <div class="wrap">
-    {%- set kicker = t.home.clientsKicker %}{% set heading = t.home.clientsHeading %}{% set headingId = "clients-h" %}{% set lead = false %}
+    {%- set kicker = false %}{% set heading = t.home.clientsHeading %}{% set headingId = "clients-h" %}{% set lead = false %}
     {% include "partials/section-head.njk" %}
     {% include "partials/clients.njk" %}
     <p class="center-note">{{ t.home.clientsNote }}</p>
@@ -62,11 +62,11 @@ eleventyComputed:
 
 <section class="section" aria-labelledby="why-h">
   <div class="wrap">
-    {%- set kicker = t.home.whyKicker %}{% set heading = t.home.whyHeading %}{% set headingId = "why-h" %}{% set lead = false %}
+    {%- set kicker = false %}{% set heading = t.home.whyHeading %}{% set headingId = "why-h" %}{% set lead = false %}
     {% include "partials/section-head.njk" %}
-    <ol class="numbered-grid">
+    <ol class="why">
       {%- for item in t.home.why %}
-      <li>
+      <li{% if loop.first %} class="why-lead pattern"{% endif %}>
         <span class="num" aria-hidden="true">{{ loop.index | digits(loc.code) }}</span>
         <h3>{{ item.h }}</h3>
         <p>{{ item.p }}</p>

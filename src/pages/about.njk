@@ -13,7 +13,7 @@ eleventyComputed:
 ---
 {%- set t = i18n[loc.code] -%}
 {%- set a = t.about -%}
-{%- set kicker = a.kicker %}{% set h1 = a.h1 %}{% set lead = a.lead %}{% set skyline = false %}
+{%- set kicker = false %}{% set h1 = a.h1 %}{% set lead = a.lead %}{% set skyline = false %}
 {% include "partials/page-head.njk" %}
 
 <section class="section" aria-labelledby="director-h">
@@ -48,7 +48,7 @@ eleventyComputed:
 
 <section class="section" aria-labelledby="identity-h">
   <div class="wrap">
-    {%- set kicker = a.identityKicker %}{% set heading = a.identityHeading %}{% set headingId = "identity-h" %}{% set lead = false %}
+    {%- set kicker = false %}{% set heading = a.identityHeading %}{% set headingId = "identity-h" %}{% set lead = false %}
     {% include "partials/section-head.njk" %}
     <div class="pair">
       <div class="card">
@@ -61,9 +61,9 @@ eleventyComputed:
       </div>
     </div>
     <h3 class="sub-head">{{ a.valuesHeading }}</h3>
-    <ul class="card-grid">
+    <ul class="ruled ruled-3">
       {%- for v in a.values %}
-      <li class="card"><h4>{{ v.h }}</h4><p>{{ v.p }}</p></li>
+      <li><h4>{{ v.h }}</h4><p>{{ v.p }}</p></li>
       {%- endfor %}
     </ul>
     <p class="center-note">{{ a.teamLine }}</p>

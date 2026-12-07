@@ -21,10 +21,9 @@
     "contact": "Contact"
   },
   "cta": {
+    "quote": "Request a quotation",
     "call": "Call us",
     "email": "Email us",
-    "contact": "Contact us",
-    "services": "See our services",
     "work": "See our work",
     "trips": "Cultural trips"
   },
@@ -55,10 +54,8 @@
     "featuredKicker": "Featured work",
     "featuredHeading": "Opening of the Al-Tariq Factory, Samarra Pharmaceuticals",
     "featuredBody": "We organized the factory's opening ceremony to match the project's importance to Iraq's national pharmaceutical industry and the standing of its guests: a guard of honour and a flower arch at the entrance, the marquee and guest seating, and the stage, screen and lighting.",
-    "clientsKicker": "Trust we are proud of",
     "clientsHeading": "Institutions we have been honoured to serve",
     "clientsNote": "The trust of these institutions is our real record, and we work every day to deserve it.",
-    "whyKicker": "What we add",
     "whyHeading": "Why Al-Jiyad?",
     "why": [
       {
@@ -92,7 +89,6 @@
   "about": {
     "title": "About Al-Jiyad Company for Organizing Conferences & Events",
     "description": "Meet Al-Jiyad of Baghdad: our vision, mission and values, why we chose the name Al-Jiyad, and a word from our general manager.",
-    "kicker": "Introduction",
     "h1": "About us",
     "lead": "Al-Jiyad is an Iraqi company based in Baghdad. We organize local and international conferences, exhibitions and festivals, official occasions and opening ceremonies, as well as cultural and heritage trips for visitors, tourists and delegations.",
     "body": "We give our clients a complete solution under one roof: from the idea, planning and budget, through technical production, hospitality and protocol, to the day of the event and the documentation and final reports afterwards. The client deals with one party responsible for every detail.",
@@ -119,7 +115,6 @@
         "p": "To every commitment we make to our clients."
       }
     ],
-    "identityKicker": "Our identity",
     "identityHeading": "Vision, mission and values",
     "visionHeading": "Our vision",
     "vision": "For Al-Jiyad to be the first name Iraqi institutions turn to when they want an event done as it deserves.",
@@ -176,7 +171,6 @@
   "services": {
     "title": "Services: conferences, exhibitions and opening ceremonies | Al-Jiyad",
     "description": "Organizing conferences, exhibitions, festivals, opening ceremonies and official occasions in Iraq, with production, hospitality, transport and registration under one management.",
-    "kicker": "Services",
     "h1": "Events we organize",
     "lead": "We organize official and public events through every stage, from planning until the curtain falls.",
     "events": [
@@ -335,7 +329,6 @@
   "trips": {
     "title": "Cultural and heritage trips in Iraq | Al-Jiyad",
     "description": "Organized trips to Babylon, Ur and Samarra, heritage tours of Baghdad, cultural programmes for official delegations, and visits to holy shrines, all organized for comfort and safety.",
-    "kicker": "Cultural tourism",
     "h1": "Cultural and heritage trips",
     "lead": "Iraq is an open-air museum thousands of years deep. We organize trips for its visitors that combine learning, comfort and safety.",
     "landmarks": [
@@ -377,7 +370,6 @@
   "work": {
     "title": "Our work: opening ceremonies and conferences by Al-Jiyad",
     "description": "Examples of events Al-Jiyad has organized for government bodies and national institutions, including the opening of the Al-Tariq Factory of Samarra Pharmaceuticals.",
-    "kicker": "Track record",
     "h1": "Our work",
     "lead": "Examples of events we have been honoured to organize for government bodies and national institutions.",
     "featuredLabel": "Featured work",
@@ -426,7 +418,6 @@
   "contactPage": {
     "title": "Contact Al-Jiyad Company for Organizing Conferences & Events",
     "description": "Contact Al-Jiyad in Karrada Kharij, Baghdad: phone 0780 601 1160, email, Instagram and Facebook, to organize your next conference, occasion or trip.",
-    "kicker": "Get in touch",
     "h1": "We would be glad to hear from you",
     "lead": "For a quotation, or to ask about a conference, occasion or trip, call or email us, or visit our office in Baghdad.",
     "instagramNote": "Photos of our events and our latest news"

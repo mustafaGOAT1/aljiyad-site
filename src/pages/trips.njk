@@ -13,7 +13,7 @@ eleventyComputed:
 ---
 {%- set t = i18n[loc.code] -%}
 {%- set tr = t.trips -%}
-{%- set kicker = tr.kicker %}{% set h1 = tr.h1 %}{% set lead = tr.lead %}{% set skyline = true %}
+{%- set kicker = false %}{% set h1 = tr.h1 %}{% set lead = tr.lead %}{% set skyline = true %}
 {% include "partials/page-head.njk" %}
 
 <section class="section section-tight" aria-label="{{ tr.h1 }}">
