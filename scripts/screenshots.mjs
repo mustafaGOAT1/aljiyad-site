@@ -24,7 +24,7 @@ for (const lang of ["", "en/"]) {
       await page.evaluate(async () => {
         document.querySelectorAll('[data-state="hidden"]').forEach((el) => (el.dataset.state = "shown"));
         await new Promise(requestAnimationFrame);
-        await Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {})));
+        await Promise.all(document.getAnimations().filter((a) => a.timeline === document.timeline).map((a) => a.finished.catch(() => {})));
       });
       const name = `${lang ? "en" : "ar"}-${(p || "index").replace(".html", "")}-${width}.png`;
       await page.screenshot({ path: `${out}/${name}`, fullPage: true });

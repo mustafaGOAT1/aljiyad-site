@@ -18,8 +18,10 @@ eleventyComputed:
   <div class="wrap hero-inner">
     <h1 id="hero-h" class="hero-logo">
       <img src="/assets/img/logo-light.svg" width="1977" height="814" alt="{{ t.home.h1 }}" fetchpriority="high">
+      <span class="sheen" aria-hidden="true"></span>
     </h1>
-    <p class="tagline">{{ t.meta.tagline }}</p>
+    {#- Words are split (never letters: Arabic letters must stay joined) so the tagline can rise word by word. -#}
+    <p class="tagline">{% for w in t.meta.tagline.split(" ") %}<span class="w">{{ w }}</span>{% if not loop.last %} {% endif %}{% endfor %}</p>
     <p class="hero-lead">{{ t.home.lead }}</p>
     <div class="actions actions-center">
       <a class="btn btn-gold" href="/{{ loc.prefix }}contact.html">{{ t.cta.quote }}</a>

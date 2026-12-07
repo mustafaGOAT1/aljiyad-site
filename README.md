@@ -14,7 +14,7 @@ Needs Node 20+ and Google Chrome (the tests use your installed Chrome).
 npm install
 npm run build      # builds the site into _site/
 npm run serve      # open http://127.0.0.1:8080/  (Ctrl+C to stop)
-npm run ci         # what must pass before every commit: content check, build, HTML lint, 150 tests
+npm run ci         # what must pass before every commit: content check, build, HTML lint, 157 tests
 ```
 
 Screenshots of every page in both languages (with `npm run serve` running in another terminal):

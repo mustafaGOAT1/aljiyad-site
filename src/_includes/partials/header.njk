@@ -10,7 +10,7 @@
     <nav id="site-nav" class="site-nav" aria-label="{{ t.meta.navLabel }}">
       <ul class="nav-list">
         {%- for item in nav %}
-        <li><a href="/{{ loc.prefix }}{{ item.slug }}"{% if item.slug == slug %} aria-current="page"{% endif %}>{{ t.nav[item.key] }}</a></li>
+        <li><a href="/{{ loc.prefix }}{{ item.slug }}"{% if item.slug == slug %} aria-current="page"{% endif %}>{{ t.nav[item.key] }}{% if item.slug == slug %}<span class="nav-mark" aria-hidden="true"></span>{% endif %}</a></li>
         {%- endfor %}
       </ul>
       <a class="lang-switch" href="/{{ other.prefix }}{{ slug }}" hreflang="{{ other.code }}" lang="{{ other.code }}" title="{{ t.meta.langSwitchLabel }}">{{ t.meta.langSwitch }}</a>

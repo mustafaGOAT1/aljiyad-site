@@ -39,7 +39,9 @@ Background on the company for any project built for it. Claude Code reads this f
   Facebook: https://www.facebook.com/profile.php?id=61593617699672 (resolved from the owner's share link).
 - Favicon/app icons (gold horse on navy) approved by the user, 2026-12-07.
 - Motion: added at the user's request with Emil Kowalski's animate/choreograph skills; rules and purposes
-  are in DESIGN.md "Motion". Keep `npm run ci` green (tests cover reveal, reduced motion and press states).
+  are in DESIGN.md "Motion". Keep `npm run ci` green (tests cover reveal, reduced motion, press states,
+  view-transition names, the scroll-linked hero and drawn rules). Scroll-linked CSS must use `scroll(root)`:
+  the hero's `overflow: hidden` makes it the nearest scroller otherwise.
 - Still not known: website domain (user wants one based on the company name; aljiyad.events suggested), pricing, more past events.
 - Never invent events, clients, testimonials, numbers or photos. Missing content shows nothing, not placeholders.
 - The source documents live in the owner's `aljiyad` folder on the Desktop. Only the brochure, letterhead and Ministry letter are company material; the other files there are personal and must not be opened.

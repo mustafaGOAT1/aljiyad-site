@@ -18,7 +18,7 @@ export async function settle(page) {
   await page.evaluate(async () => {
     document.querySelectorAll('[data-state="hidden"]').forEach((el) => (el.dataset.state = "shown"));
     await new Promise(requestAnimationFrame);
-    await Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {})));
+    await Promise.all(document.getAnimations().filter((a) => a.timeline === document.timeline).map((a) => a.finished.catch(() => {})));
   });
 }
 
