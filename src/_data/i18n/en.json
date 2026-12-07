@@ -2,7 +2,7 @@
   "meta": {
     "siteName": "Al-Jiyad Company for Organizing Conferences & Events",
     "shortName": "Al-Jiyad",
-    "tagline": "Organizing worthy of the occasion",
+    "tagline": "Organized as the occasion deserves",
     "skip": "Skip to content",
     "menu": "Menu",
     "langSwitch": "العربية",
@@ -33,7 +33,10 @@
     "emailLabel": "Email",
     "addressLabel": "Address",
     "address": "Karrada Kharij, Baghdad, Iraq",
-    "instagramLabel": "Instagram"
+    "instagramLabel": "Instagram",
+    "facebookLabel": "Facebook",
+    "facebookText": "Our Facebook page",
+    "followLabel": "Follow us"
   },
   "home": {
     "title": "Al-Jiyad: conference and event organizers in Baghdad, Iraq",
@@ -51,7 +54,7 @@
     ],
     "featuredKicker": "Featured work",
     "featuredHeading": "Opening of the Al-Tariq Factory, Samarra Pharmaceuticals",
-    "featuredBody": "We organized the factory's opening ceremony to match the project's importance to Iraq's national pharmaceutical industry and the standing of its guests: a guard of honour and flower arch at the entrance, the marquee and guest seating, and the stage, screen and lighting.",
+    "featuredBody": "We organized the factory's opening ceremony to match the project's importance to Iraq's national pharmaceutical industry and the standing of its guests: a guard of honour and a flower arch at the entrance, the marquee and guest seating, and the stage, screen and lighting.",
     "clientsKicker": "Trust we are proud of",
     "clientsHeading": "Institutions we have been honoured to serve",
     "clientsNote": "The trust of these institutions is our real record, and we work every day to deserve it.",
@@ -60,7 +63,7 @@
     "why": [
       {
         "h": "One accountable partner",
-        "p": "You deal with a single coordinator who follows every detail, instead of coordinating dozens of suppliers."
+        "p": "You deal with a single coordinator who handles every detail, instead of coordinating dozens of suppliers."
       },
       {
         "h": "Experience with government bodies",
@@ -88,12 +91,12 @@
   },
   "about": {
     "title": "About Al-Jiyad Company for Organizing Conferences & Events",
-    "description": "Meet Al-Jiyad of Baghdad: our vision, mission and values, why we chose the name Al-Jiyad, and a word from our managing director.",
+    "description": "Meet Al-Jiyad of Baghdad: our vision, mission and values, why we chose the name Al-Jiyad, and a word from our general manager.",
     "kicker": "Introduction",
     "h1": "About us",
     "lead": "Al-Jiyad is an Iraqi company based in Baghdad. We organize local and international conferences, exhibitions and festivals, official occasions and opening ceremonies, as well as cultural and heritage trips for visitors, tourists and delegations.",
     "body": "We give our clients a complete solution under one roof: from the idea, planning and budget, through technical production, hospitality and protocol, to the day of the event and the documentation and final reports afterwards. The client deals with one party responsible for every detail.",
-    "directorHeading": "A word from the managing director",
+    "directorHeading": "A word from the general manager",
     "director": [
       "Every conference or official occasion carries a message beyond its agenda: it is the face of the host institution, and a picture of its standing and its respect for its guests. Al-Jiyad Company for Organizing Conferences & Events grew from that belief, to be a trusted partner for government institutions and companies in planning and running their events with precision and discipline.",
       "We have been honoured to work with ministries and national institutions on opening ceremonies and official occasions, and every one has taught us that success is made in the small details: a minute well timed, a seat in the right place, a guest received as they deserve.",
@@ -119,7 +122,7 @@
     "identityKicker": "Our identity",
     "identityHeading": "Vision, mission and values",
     "visionHeading": "Our vision",
-    "vision": "For Al-Jiyad to be the first name Iraqi institutions trust when they want their event held as it deserves.",
+    "vision": "For Al-Jiyad to be the first name Iraqi institutions turn to when they want an event done as it deserves.",
     "missionHeading": "Our mission",
     "mission": "To organize complete conferences, occasions and cultural and tourism events to high professional and protocol standards, delivered on time and within budget, leaving a good impression on the host and their guests.",
     "valuesHeading": "Our values",
@@ -219,7 +222,7 @@
         "tags": [
           "Award ceremonies",
           "Signing ceremonies",
-          "Shields and certificates"
+          "Plaques and certificates"
         ]
       },
       {
@@ -250,7 +253,7 @@
         "tags": [
           "Invitations",
           "Banners",
-          "Shields and gifts"
+          "Plaques and gifts"
         ]
       },
       {
@@ -273,7 +276,7 @@
       },
       {
         "h": "Transport, accommodation and logistics",
-        "p": "Guest and delegation transport, hotel bookings, airport reception, and movement management on the day.",
+        "p": "Guest and delegation transport, hotel bookings, airport reception, and managing guest movement on the day.",
         "tags": [
           "Delegation transport",
           "Hotel bookings",
@@ -331,10 +334,10 @@
   },
   "trips": {
     "title": "Cultural and heritage trips in Iraq | Al-Jiyad",
-    "description": "Organized trips to Babylon, Ur and Samarra, heritage tours of Baghdad, cultural programmes for official delegations, and visits to holy shrines, comfortable and safe.",
+    "description": "Organized trips to Babylon, Ur and Samarra, heritage tours of Baghdad, cultural programmes for official delegations, and visits to holy shrines, all organized for comfort and safety.",
     "kicker": "Cultural tourism",
     "h1": "Cultural and heritage trips",
-    "lead": "Iraq is an open-air museum thousands of years deep. We prepare organized trips for its guests that bring together knowledge, comfort and safety.",
+    "lead": "Iraq is an open-air museum thousands of years deep. We organize trips for its visitors that combine learning, comfort and safety.",
     "landmarks": [
       "The Malwiya of Samarra",
       "The Ishtar Gate",
@@ -356,7 +359,7 @@
       },
       {
         "h": "Religious tourism",
-        "p": "Visits to the holy shrines, comfortably organized with respect for the sanctity of the place and the visitor's ease."
+        "p": "Visits to the holy shrines, organized with respect for the sanctity of each site and the comfort of every visitor."
       }
     ],
     "includesHeading": "What our trips include",
@@ -380,9 +383,9 @@
     "featuredLabel": "Featured work",
     "featuredHeading": "Opening of the Al-Tariq Factory",
     "featuredSub": "Samarra Pharmaceuticals",
-    "featuredBody": "Organizing the factory's opening ceremony to match the project's importance to the national pharmaceutical industry and the standing of its guests.",
+    "featuredBody": "We organized the factory's opening ceremony to match the project's importance to the national pharmaceutical industry and the standing of its guests.",
     "featuredCaption": "The official opening ceremony, attended by senior officials",
-    "detailsHeading": "Details of the organization",
+    "detailsHeading": "Details from the event",
     "details": [
       {
         "h": "Reception",
@@ -422,7 +425,7 @@
   },
   "contactPage": {
     "title": "Contact Al-Jiyad Company for Organizing Conferences & Events",
-    "description": "Contact Al-Jiyad in Karrada Kharij, Baghdad: phone 0780 601 1160, email and Instagram, to organize your next conference, occasion or trip.",
+    "description": "Contact Al-Jiyad in Karrada Kharij, Baghdad: phone 0780 601 1160, email, Instagram and Facebook, to organize your next conference, occasion or trip.",
     "kicker": "Get in touch",
     "h1": "We would be glad to hear from you",
     "lead": "For a quotation, or to ask about a conference, occasion or trip, call or email us, or visit our office in Baghdad.",

@@ -14,7 +14,7 @@ Needs Node 20+ and Google Chrome (the tests use your installed Chrome).
 npm install
 npm run build      # builds the site into _site/
 npm run serve      # open http://127.0.0.1:8080/  (Ctrl+C to stop)
-npm run ci         # what must pass before every commit: content check, build, HTML lint, 124 tests
+npm run ci         # what must pass before every commit: content check, build, HTML lint, 126 tests
 ```
 
 Screenshots of every page in both languages (with `npm run serve` running in another terminal):
@@ -36,6 +36,9 @@ Screenshots of every page in both languages (with `npm run serve` running in ano
 - **All images** are the company's own: logo, pattern, corner ornament, landmarks drawing and event photos
   were taken from the brochure by `scripts/make-images.py` (crop and resize only):
   `python -I scripts/make-images.py path/to/بروشور_الجياد_.pdf`
+- **Logo:** the brochure only has a soft bitmap of the logo, so `scripts/trace-logo.py` traces it into a sharp
+  two-colour SVG (`src/assets/img/logo-light.svg`): `python -I scripts/trace-logo.py path/to/بروشور_الجياد_.pdf`.
+  If the designer can supply the original vector logo (AI, EPS, SVG or PDF), use that instead.
 - **Fonts:** Amiri (headings) and IBM Plex Sans Arabic (text), self-hosted. Amiri Arabic is cut down to the
   characters the site uses (42 KB instead of 100 KB). To regenerate (`pip install fonttools brotli`):
 

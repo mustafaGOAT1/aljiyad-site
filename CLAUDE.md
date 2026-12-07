@@ -34,9 +34,10 @@ Background on the company for any project built for it. Claude Code reads this f
 - Known (from the brochure and letterhead, used on the site): phone 0780 601 1160, email aljiyadcompany@gmail.com,
   Instagram @aljiyad_events, colours navy #1B355C and gold #BFA068, the logo, four client institutions,
   and one featured event (opening of the Al-Tariq Factory, Samarra Pharmaceuticals).
-- Still not known (ask the owner): website domain, Facebook page link, pricing, more past events.
-- Open questions for the owner: the director's title (brochure: المدير المفوض; letterhead: المديرة العامة),
-  approval to publish photos that show people, and review of the English translation.
+- Confirmed by the user (2026-12-07): the director's title is المديرة العامة (General Manager), not the
+  brochure's المدير المفوض; event photos may be published; the four clients may be named;
+  Facebook: https://www.facebook.com/profile.php?id=61593617699672 (resolved from the owner's share link).
+- Still not known: website domain (user wants one based on the company name; aljiyad.events suggested), pricing, more past events.
 - Never invent events, clients, testimonials, numbers or photos. Missing content shows nothing, not placeholders.
 - The source documents live in the owner's `aljiyad` folder on the Desktop. Only the brochure, letterhead and Ministry letter are company material; the other files there are personal and must not be opened.
 

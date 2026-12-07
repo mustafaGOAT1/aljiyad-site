@@ -49,7 +49,7 @@ def opaque(im):
 
 
 # Logo, white + gold with transparency (brochure cover)
-save(pdf_image(1904), "logo-light", [480, 960], quality=85)
+# The logo (xref 1904) is traced to a sharp SVG by scripts/trace-logo.py instead.
 
 # Skyline of Iraqi landmarks on navy (brochure p10)
 save(pdf_image(120).convert("RGB"), "skyline", [1020, 2040], quality=70)

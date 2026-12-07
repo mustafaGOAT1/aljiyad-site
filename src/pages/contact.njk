@@ -29,8 +29,11 @@ eleventyComputed:
       <a class="btn btn-navy contact-btn" href="mailto:{{ site.email }}">{{ t.cta.email }}</a>
     </div>
     <div class="contact-card">
-      <span class="contact-label">{{ t.contact.instagramLabel }}</span>
-      <a class="contact-value" href="{{ site.instagramUrl }}" rel="noopener" dir="ltr">@{{ site.instagram }}</a>
+      <span class="contact-label">{{ t.contact.followLabel }}</span>
+      <ul class="social-links">
+        <li><span class="social-name">{{ t.contact.instagramLabel }}</span> <a href="{{ site.instagramUrl }}" rel="noopener" dir="ltr">@{{ site.instagram }}</a></li>
+        <li><span class="social-name">{{ t.contact.facebookLabel }}</span> <a href="{{ site.facebookUrl }}" rel="noopener">{{ t.contact.facebookText }}</a></li>
+      </ul>
       <span class="contact-note">{{ c.instagramNote }}</span>
     </div>
     <div class="contact-card">

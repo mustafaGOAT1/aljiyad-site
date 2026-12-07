@@ -250,6 +250,9 @@ a.contact-value { text-decoration: none; }
 a.contact-value:hover { text-decoration: underline; text-decoration-color: var(--gold); }
 .contact-btn { margin-block-start: var(--s2); }
 .contact-note { color: var(--muted); }
+.social-links { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
+.social-links a { font: 700 1.3rem/1.4 var(--font-head); color: var(--navy); text-decoration-color: var(--gold); text-underline-offset: .2em; }
+.social-name { display: block; color: var(--muted); font-size: .9rem; }
 span.contact-value { font-size: 1.3rem; }
 
 /* ---------- CTA band ---------- */

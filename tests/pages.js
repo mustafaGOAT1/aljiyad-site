@@ -11,6 +11,7 @@ export const CONTACT = {
   phone: "0780 601 1160",
   email: "mailto:aljiyadcompany@gmail.com",
   instagram: "https://www.instagram.com/aljiyad_events/",
+  facebook: "https://www.facebook.com/profile.php?id=61593617699672",
 };
 export const VIEWPORTS = [
   { width: 320, height: 640 },

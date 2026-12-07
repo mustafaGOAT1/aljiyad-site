@@ -17,7 +17,7 @@ eleventyComputed:
   <span class="corner corner-te" aria-hidden="true"></span>
   <div class="wrap hero-inner">
     <h1 id="hero-h" class="hero-logo">
-      <img src="/assets/img/logo-light-480.webp" srcset="/assets/img/logo-light-480.webp 480w, /assets/img/logo-light-960.webp 960w" sizes="(min-width: 700px) 440px, 80vw" width="960" height="395" alt="{{ t.home.h1 }}" fetchpriority="high">
+      <img src="/assets/img/logo-light.svg" width="1977" height="814" alt="{{ t.home.h1 }}" fetchpriority="high">
     </h1>
     <p class="tagline">{{ t.meta.tagline }}</p>
     <p class="hero-lead">{{ t.home.lead }}</p>
@@ -88,5 +88,5 @@ eleventyComputed:
   "telephone": "+964 780 601 1160",
   "email": site.email,
   "address": { "@type": "PostalAddress", "streetAddress": "Karrada Kharij", "addressLocality": "Baghdad", "addressCountry": "IQ" },
-  "sameAs": [site.instagramUrl]
+  "sameAs": [site.instagramUrl, site.facebookUrl]
 } | jsonld | safe }}</script>

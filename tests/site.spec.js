@@ -34,7 +34,7 @@ for (const p of PAGES) {
       for (const h of hrefs.filter((h) => h.startsWith("tel:"))) expect(h).toBe(CONTACT.tel);
       for (const h of hrefs.filter((h) => h.startsWith("mailto:"))) expect(h).toBe(CONTACT.email);
       const external = hrefs.filter((h) => /^https?:/.test(h));
-      expect(external.every((h) => h === CONTACT.instagram), external.join(", ")).toBe(true);
+      expect(external.every((h) => h === CONTACT.instagram || h === CONTACT.facebook), external.join(", ")).toBe(true);
       for (const h of [...new Set(hrefs.filter((h) => h.startsWith("/")))]) {
         expect((await request.get(h)).status(), h).toBe(200);
       }
@@ -91,13 +91,14 @@ test("copy: no em dashes and no placeholder text on any page", async ({ page }) 
   }
 });
 
-test("contact details appear exactly as in the brochure", async ({ page }) => {
+test("contact details appear exactly as in the brochure, plus the owner's Facebook page", async ({ page }) => {
   for (const path of ["contact.html", "en/contact.html"]) {
     await page.goto(path);
     const text = (await page.locator("main").innerText()).replace(/ /g, " ");
     expect(text).toContain(CONTACT.phone);
     expect(text).toContain("aljiyadcompany@gmail.com");
     expect(text).toContain("@aljiyad_events");
+    await expect(page.locator(`main a[href="${CONTACT.facebook}"]`)).toHaveCount(1);
   }
 });
 
@@ -125,4 +126,19 @@ test("404 page is served for unknown URLs, bilingual and noindex", async ({ page
 test("no sitemap until the real domain is set", async ({ request }) => {
   expect((await request.get("sitemap.xml")).status()).toBe(404);
   expect(await (await request.get("robots.txt")).text()).not.toContain("Sitemap:");
+});
+
+test("about page uses the director title the owner confirmed (المديرة العامة)", async ({ page }) => {
+  await page.goto("about.html");
+  await expect(page.locator("main")).toContainText("كلمة المديرة العامة");
+  await expect(page.locator("main")).not.toContainText("المدير المفوض");
+  await page.goto("en/about.html");
+  await expect(page.locator("main")).toContainText("general manager");
+});
+
+test("logo is the sharp vector version everywhere", async ({ page }) => {
+  await page.goto("");
+  const srcs = await page.locator("header img, h1 img, footer img").evaluateAll((imgs) => imgs.map((i) => i.getAttribute("src")));
+  expect(srcs.length).toBe(3);
+  for (const s of srcs) expect(s).toBe("/assets/img/logo-light.svg");
 });
