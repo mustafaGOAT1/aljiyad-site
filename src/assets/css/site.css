@@ -163,9 +163,9 @@ main:focus { outline: none; }
 [dir="rtl"] .corner-te { transform: none; }
 .hero-inner { position: relative; z-index: 2; padding-block: var(--s5) var(--s6); }
 .hero-logo { position: relative; margin: 0 auto; width: min(440px, 80vw); }
-/* A single pass of light across the logo, masked to the logo's own shape. Off-canvas unless animated. */
+/* A single gold glint across the logo (white would vanish on the white strokes), masked to the logo's own shape. Off-canvas unless animated. */
 .sheen { position: absolute; inset: 0; pointer-events: none; overflow: hidden; -webkit-mask: url("../img/logo-light.svg") top center / 100% auto no-repeat; mask: url("../img/logo-light.svg") top center / 100% auto no-repeat; }
-.sheen::before { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255, 248, 230, .75) 50%, transparent 70%); transform: translateX(-110%); }
+.sheen::before { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 36%, rgba(214, 186, 128, .95) 50%, transparent 64%); transform: translateX(-110%); }
 .tagline .w { display: inline-block; }
 .hero-logo img { width: 100%; }
 .tagline { margin: var(--s5) 0 var(--s3); font: 700 clamp(1.7rem, 1.2rem + 2.2vw, 2.6rem)/1.4 var(--font-head); color: var(--gold); }
@@ -382,7 +382,7 @@ span.contact-value { font-size: 1.3rem; }
   .hero::after { animation-delay: 80ms; }
   .corner { animation: settle-corner 700ms var(--ease-out) 650ms both; }
   .hero-logo { --from: 14px; animation: rise 700ms var(--ease-out) both; }
-  .sheen::before { animation: sheen 1100ms var(--ease-in-out) 700ms both; }
+  .sheen::before { animation: sheen 1000ms linear 650ms both; }   /* a steady sweep of light */
   [dir="rtl"] .sheen::before { animation-name: sheen-rtl; }
   .tagline .w { --from: 10px; animation: rise 600ms var(--ease-out) var(--wd, 90ms) both; }
   .tagline .w:nth-child(2) { --wd: 140ms; }
@@ -403,7 +403,7 @@ span.contact-value { font-size: 1.3rem; }
   /* Scroll-linked depth, only where the browser drives it from scroll (elsewhere: nothing, never stuck). */
   @supports (animation-timeline: scroll()) {
     .hero-inner { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
-    .skyline { animation: ground 1000ms var(--ease-in-out) 300ms both, sink linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 100vh; }
+    .hero .skyline { animation: ground 1000ms var(--ease-in-out) 300ms both, sink linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 100vh; }
   }
 }
 

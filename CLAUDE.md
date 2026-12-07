@@ -41,7 +41,8 @@ Background on the company for any project built for it. Claude Code reads this f
 - Motion: added at the user's request with Emil Kowalski's animate/choreograph skills; rules and purposes
   are in DESIGN.md "Motion". Keep `npm run ci` green (tests cover reveal, reduced motion, press states,
   view-transition names, the scroll-linked hero and drawn rules). Scroll-linked CSS must use `scroll(root)`:
-  the hero's `overflow: hidden` makes it the nearest scroller otherwise.
+  the hero's `overflow: hidden` makes it the nearest scroller otherwise. The system Chrome (122) is too old
+  for cross-page view transitions, so tests/motion.spec.js drives Microsoft Edge for that one check.
 - Still not known: website domain (user wants one based on the company name; aljiyad.events suggested), pricing, more past events.
 - Never invent events, clients, testimonials, numbers or photos. Missing content shows nothing, not placeholders.
 - The source documents live in the owner's `aljiyad` folder on the Desktop. Only the brochure, letterhead and Ministry letter are company material; the other files there are personal and must not be opened.

@@ -1,5 +1,5 @@
 // Second motion layer: page-change transitions, hero opening, scroll-linked depth, drawn gold rules.
-import { test, expect } from "@playwright/test";
+import { test, expect, chromium } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { PAGES, settle } from "./pages.js";
 
@@ -21,6 +21,42 @@ test("page-change motion is switched on only for people who have not asked for r
   const vt = css.indexOf("@view-transition");
   expect(vt).toBeGreaterThan(-1);
   expect(css.lastIndexOf("@media (prefers-reduced-motion: no-preference)", vt)).toBeGreaterThan(css.lastIndexOf("}\n}", vt));
+});
+
+// Cross-page view transitions need Chromium 126+. The system Chrome used for the rest of the suite is older,
+// so this test drives Microsoft Edge when it is installed and is skipped otherwise.
+test("moving between pages runs a view transition, except under reduced motion", async ({ baseURL }) => {
+  let edge;
+  try { edge = await chromium.launch({ channel: "msedge" }); } catch { test.skip(true, "Microsoft Edge is not installed"); }
+  const navigate = async (reducedMotion) => {
+    const ctx = await edge.newContext({ reducedMotion, viewport: { width: 1440, height: 900 }, baseURL });
+    const page = await ctx.newPage();
+    await page.addInitScript(() => addEventListener("pagereveal", (e) => (window.__vt = !!e.viewTransition)));
+    await page.goto("");
+    await page.waitForTimeout(400);
+    await page.locator('.nav-list a[href="/services.html"]').click();
+    await page.waitForURL(/services\.html$/);
+    await expect.poll(() => page.evaluate(() => window.__vt)).not.toBeUndefined();
+    const ran = await page.evaluate(() => window.__vt);
+    await ctx.close();
+    return ran;
+  };
+  try {
+    // The browser may skip a transition on a cold first navigation; one of three must run.
+    const runs = [];
+    for (let i = 0; i < 3 && !runs.includes(true); i++) runs.push(await navigate("no-preference"));
+    expect(runs).toContain(true);
+    expect(await navigate("reduce")).toBe(false);
+  } finally {
+    await edge.close();
+  }
+});
+
+test("only the home hero's skyline sinks on scroll (the trips skyline stays in its band)", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("trips.html");
+  const names = await page.locator(".skyline").evaluate((el) => el.getAnimations().map((a) => a.animationName));
+  expect(names).not.toContain("sink");
 });
 
 test("tagline reads the same after being split into words", async ({ page }) => {

@@ -71,8 +71,8 @@ Tokens in `site.css`: `--ease-out` cubic-bezier(0.23, 1, 0.32, 1), `--ease-in-ou
 | What | Motion | Purpose |
 |---|---|---|
 | Page changes | page crossfades; the header logo stays put and the gold marker under the current menu item glides to the new one (on a language switch the logo crosses to its mirrored side) | Spatial consistency |
-| Home hero | the double gold frame opens outward from the centre while the logo rises; corners settle as the frame reaches them; the tagline arrives word by word (never letter by letter: Arabic letters must stay joined), then intro and buttons; one pass of light crosses the logo as it lands; the skyline rises out of the ground | Welcome, once per visit; reading order |
-| Scrolling past the hero | the hero copy drifts up and fades only once it is mostly off screen; the skyline sinks back into the ground | Depth |
+| Home hero | the double gold frame opens outward from the centre while the logo rises; corners settle as the frame reaches them; the tagline arrives word by word (never letter by letter: Arabic letters must stay joined), then intro and buttons; one gold glint sweeps across the logo as it lands (gold, because white would vanish on its white strokes); the skyline rises out of the ground | Welcome, once per visit; reading order |
+| Scrolling past the hero | the hero copy drifts up and fades only once it is mostly off screen; the home skyline sinks back into the ground (the trips page skyline stays put in its band) | Depth |
 | Inner page title | title rises, the diamond turns into place, the rule draws out from it, the intro follows | Same, lighter |
 | Sections below the fold | rise 16px as they scroll in, once; groups stagger 0/70/118/160ms... capped at 320ms | Content arrives instead of sitting as a wall |
 | Gold lines | card and client-tile top rules draw in from the reading side; divider diamonds turn into place | The brochure's gold ink being drawn |
