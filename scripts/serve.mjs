@@ -13,7 +13,9 @@ const TYPES = {
 };
 
 async function resolveFile(urlPath) {
-  const safe = normalize(decodeURIComponent(urlPath)).replace(/^[\\/]+/, "");
+  let decoded;
+  try { decoded = decodeURIComponent(urlPath); } catch { return null; } // a lone "%" would otherwise crash the server
+  const safe = normalize(decoded).replace(/^[\\/]+/, "");
   let file = join(ROOT, safe);
   if (!file.startsWith(ROOT)) return null;
   try {

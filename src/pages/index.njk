@@ -87,7 +87,7 @@ eleventyComputed:
   "name": i18n.ar.meta.siteName,
   "alternateName": i18n.en.meta.siteName,
   "slogan": t.meta.tagline,
-  "telephone": "+964 780 601 1160",
+  "telephone": site.phoneHref | replace("tel:", ""),
   "email": site.email,
   "address": { "@type": "PostalAddress", "streetAddress": "Karrada Kharij", "addressLocality": "Baghdad", "addressCountry": "IQ" },
   "sameAs": [site.instagramUrl, site.facebookUrl]

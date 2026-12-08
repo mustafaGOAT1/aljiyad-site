@@ -1,6 +1,6 @@
 // Deploy guard: every local link in the built site must start with PATH_PREFIX and point to a file that exists
 // (catches a prefix added twice, e.g. the url filter on top of the HTML base plugin).
-// Catches a wrong PATH_PREFIX (e.g. Git Bash on Windows rewriting "/aljiyad-site/" into "C:/Program Files/Git/...").
+// Also catches a wrong PATH_PREFIX (e.g. Git Bash on Windows rewriting "/aljiyad-site/" into "C:/Program Files/Git/...").
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
@@ -25,7 +25,7 @@ for (const f of files) {
   }
 }
 if (bad.length) {
-  console.error(`${bad.length} link(s) do not start with ${prefix}:\n${bad.slice(0, 20).join("\n")}`);
+  console.error(`${bad.length} broken link(s):\n${bad.slice(0, 20).join("\n")}`);
   process.exit(1);
 }
 console.log(`${files.length} pages: every local link starts with ${prefix} and points to a real file`);

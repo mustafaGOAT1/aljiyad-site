@@ -3,6 +3,7 @@
 //   node scripts/screenshots.mjs [outDir] [baseUrl]
 import { chromium } from "@playwright/test";
 import { mkdirSync } from "node:fs";
+import { settle } from "../tests/pages.js";
 
 const out = process.argv[2] ?? "screenshots";
 const base = process.argv[3] ?? "http://127.0.0.1:8080/";
@@ -20,12 +21,7 @@ for (const lang of ["", "en/"]) {
       await page.evaluate(() => document.querySelectorAll('img[loading="lazy"]').forEach((i) => (i.loading = "eager")));
       await page.waitForLoadState("networkidle");
       await page.evaluate(() => document.fonts.ready);
-      // Full-page shots never scroll, so bring in the scroll-revealed sections and let all motion finish.
-      await page.evaluate(async () => {
-        document.querySelectorAll('[data-state="hidden"]').forEach((el) => (el.dataset.state = "shown"));
-        await new Promise(requestAnimationFrame);
-        await Promise.all(document.getAnimations().filter((a) => a.timeline === document.timeline).map((a) => a.finished.catch(() => {})));
-      });
+      await settle(page); // full-page shots never scroll: reveal everything and let motion finish
       const name = `${lang ? "en" : "ar"}-${(p || "index").replace(".html", "")}-${width}.png`;
       await page.screenshot({ path: `${out}/${name}`, fullPage: true });
       await page.close();

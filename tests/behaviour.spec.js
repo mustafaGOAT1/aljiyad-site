@@ -61,6 +61,7 @@ test("Organization JSON-LD parses and carries the real contact details", async (
   const data = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
   expect(data["@type"]).toBe("Organization");
   expect(data.email).toBe("aljiyadcompany@gmail.com");
+  expect(data.telephone).toBe("+9647806011160");
   expect(data.sameAs).toEqual(["https://www.instagram.com/aljiyad_events/", "https://www.facebook.com/profile.php?id=61593617699672"]);
 });
 
