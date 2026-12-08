@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
-import { jsonld, digits } from "../eleventy.config.js";
+import { jsonld, digits, noMarks } from "../eleventy.config.js";
 import { settle } from "./pages.js";
 
 test.describe("mobile menu", () => {
@@ -74,6 +74,25 @@ test("jsonld() cannot be broken out of with </script>", () => {
 test("digits() converts to Arabic-Indic only for Arabic", () => {
   expect(digits(2026, "ar")).toBe("٢٠٢٦");
   expect(digits(2026, "en")).toBe("2026");
+});
+
+test("noMarks() drops Arabic diacritics (they float high on the huge tagline) and keeps the letters", () => {
+  expect(noMarks("تنظيمٌ يليقُ بالمقام")).toBe("تنظيم يليق بالمقام");
+  expect(noMarks("شبكةُ تشرّفنا")).toBe("شبكة تشرفنا");
+  expect(noMarks("Events that suit the occasion")).toBe("Events that suit the occasion");
+});
+
+test("logo glint sweeps back and forth, and is done within 5 seconds (WCAG 2.2.2)", async ({ page }) => {
+  await page.goto("");
+  const a = await page.locator(".sheen").evaluate((el) => {
+    const s = getComputedStyle(el, "::before");
+    return { name: s.animationName, total: parseFloat(s.animationDuration) + parseFloat(s.animationDelay), count: s.animationIterationCount };
+  });
+  expect(a.name).toBe("sheen");
+  expect(a.count).toBe("1");
+  expect(a.total).toBeLessThanOrEqual(5);
+  const frames = await page.locator(".sheen").evaluate((el) => el.getAnimations({ subtree: true })[0].effect.getKeyframes().length);
+  expect(frames).toBeGreaterThanOrEqual(4); // more than one pass
 });
 
 test("Arabic content has no PDF presentation forms or Persian look-alike letters", () => {

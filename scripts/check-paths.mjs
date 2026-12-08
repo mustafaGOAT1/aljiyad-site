@@ -1,8 +1,8 @@
 // Deploy guard: every local link in the built site must start with PATH_PREFIX and point to a file that exists
 // (catches a prefix added twice, e.g. the url filter on top of the HTML base plugin).
-// Also catches a wrong PATH_PREFIX (e.g. Git Bash on Windows rewriting "/aljiyad-site/" into "C:/Program Files/Git/...").
+// Also checks url()s in the built CSS, and catches a wrong PATH_PREFIX (e.g. Git Bash on Windows rewriting "/aljiyad-site/" into "C:/Program Files/Git/...").
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 
 const prefix = process.env.PATH_PREFIX ?? "/";
 if (!/^\/([\w.-]+\/)*$/.test(prefix)) {
@@ -22,6 +22,14 @@ for (const f of files) {
       if (target === "" || target.endsWith("/")) target += "index.html";
       if (!existsSync(join("_site", target))) bad.push(`${f}: ${attr}="${url}" (no such file)`);
     }
+  }
+}
+// Stylesheets: relative url()s (images, fonts) must point to real files too.
+for (const f of readdirSync("_site", { recursive: true }).filter((f) => f.endsWith(".css"))) {
+  const css = readFileSync(join("_site", f), "utf8");
+  for (const [, url] of css.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g)) {
+    if (/^(https?:|data:|#)/.test(url)) continue;
+    if (!existsSync(join("_site", dirname(f), url.split(/[?#]/)[0]))) bad.push(`${f}: url(${url}) (no such file)`);
   }
 }
 if (bad.length) {

@@ -21,6 +21,9 @@ export const assetHash = (path) =>
 export const jsonld = (value) =>
   JSON.stringify(value).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
 
+// Arabic diacritics off, for display type: at very large sizes Amiri sets them high above the letters.
+export const noMarks = (value) => String(value).replace(/[\u064B-\u065F\u0670]/g, "");
+
 // Arabic-Indic digits for Arabic pages (as in the brochure); Western digits in English.
 export const digits = (value, lang) =>
   lang === "ar" ? String(value).replace(/[0-9]/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]) : String(value);
@@ -33,6 +36,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("assetHash", assetHash);
   eleventyConfig.addFilter("jsonld", jsonld);
   eleventyConfig.addFilter("digits", digits);
+  eleventyConfig.addFilter("noMarks", noMarks);
   // Keeps a short label on one line (used for the call button text).
   eleventyConfig.addFilter("nbsp", (value) => String(value).replace(/ /g, "\u00A0"));
 

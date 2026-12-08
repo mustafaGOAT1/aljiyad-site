@@ -2,6 +2,7 @@
 import { test, expect, chromium } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { PAGES, settle } from "./pages.js";
+import { noMarks } from "../eleventy.config.js";
 
 const css = readFileSync(new URL("../src/assets/css/site.css", import.meta.url), "utf8");
 const i18n = (code) => JSON.parse(readFileSync(new URL(`../src/_data/i18n/${code}.json`, import.meta.url), "utf8"));
@@ -53,32 +54,34 @@ test("moving between pages runs a view transition, except under reduced motion",
   }
 });
 
-test("only the home hero's skyline sinks on scroll (the trips skyline stays in its band)", async ({ page }) => {
+test("skyline is drawn by a gold pen as the page scrolls: ground first, then the gate, then outward", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("trips.html");
-  const names = await page.locator(".skyline").evaluate((el) => el.getAnimations().map((a) => a.animationName));
-  expect(names).not.toContain("sink");
-});
-
-test("skyline builds itself from the gate outward, then stands complete", async ({ page }) => {
   await page.goto("");
-  const parts = page.locator(".hero .skyline span");
-  await expect(parts).toHaveCount(8);
-  await expect(page.locator(".hero .skyline")).toHaveAttribute("aria-label", i18n("ar").img.skyline);
-  const delay = (cls) => page.locator(`.hero .sk-${cls}`).evaluate((el) => parseFloat(getComputedStyle(el).animationDelay));
-  expect(await delay("gate")).toBeLessThan(await delay("ziggurat"));
-  expect(await delay("ziggurat")).toBeLessThan(await delay("mosque"));
-  expect(await delay("mosque")).toBeLessThan(await delay("palms-a"));
-  await settle(page);
-  const clips = await parts.evaluateAll((els) => els.map((el) => getComputedStyle(el).clipPath));
-  expect(clips.every((c) => c === "none")).toBe(true); // nothing left hidden once it has played
+  const sky = page.locator(".hero .skyline");
+  await expect(sky).toHaveAttribute("aria-label", i18n("ar").img.skyline);
+  await expect(sky.locator(".sk-pen")).toHaveAttribute("aria-hidden", "true");
+  const drawn = (part) => sky.locator(`.sk-pen-${part}`).evaluate((el) => {
+    const p = el.matches("path") ? el : el.querySelector("path");
+    return 1 - parseFloat(getComputedStyle(p).strokeDashoffset);
+  });
+  const art = () => sky.evaluate((el) => +getComputedStyle(el, "::before").opacity);
+  const at = async (vh) => { await page.evaluate((vh) => scrollTo(0, innerHeight * vh / 100), vh); await page.waitForTimeout(150); };
+  await at(0);
+  expect(await drawn("ground")).toBeLessThan(0.05); // nothing drawn before scrolling
+  expect(await art()).toBeLessThan(0.05);
+  await at(10);
+  expect(await drawn("ground")).toBeGreaterThan(await drawn("gate"));
+  expect(await drawn("gate")).toBeGreaterThan(await drawn("palms-a"));
+  await at(60);
+  expect(await drawn("palms-a")).toBeCloseTo(1, 2); // every line drawn, and the real art in place
+  expect(await art()).toBeCloseTo(1, 2);
   await page.goto("trips.html");
-  await expect(page.locator(".page-head .skyline span")).toHaveCount(8);
+  await expect(page.locator(".page-head .skyline .sk-pen")).toHaveCount(1);
 });
 
 test("tagline reads the same after being split into words", async ({ page }) => {
   await page.goto("");
-  await expect(page.locator(".hero .tagline")).toHaveText(i18n("ar").meta.tagline);
+  await expect(page.locator(".hero .tagline")).toHaveText(noMarks(i18n("ar").meta.tagline));
   expect(await page.locator(".hero .tagline .w").count()).toBeGreaterThan(1);
   await page.goto("en/");
   await expect(page.locator(".hero .tagline")).toHaveText(i18n("en").meta.tagline);
@@ -107,7 +110,9 @@ test("reduced motion: no scroll-linked motion, no page-change names, no frame op
   expect(scrollLinked).toBe(0);
   expect(await page.locator(".brand").evaluate((el) => getComputedStyle(el).viewTransitionName)).toBe("none");
   expect(await page.locator(".hero").evaluate((el) => getComputedStyle(el, "::before").animationName)).toBe("none");
-  expect(await page.locator(".hero .skyline span").evaluateAll((els) => els.map((el) => getComputedStyle(el).animationName))).toEqual(Array(8).fill("none"));
+  await expect(page.locator(".hero .sk-pen")).toBeHidden(); // no pen: the finished skyline shows at once
+  expect(await page.locator(".hero .skyline").evaluate((el) => +getComputedStyle(el, "::before").opacity)).toBe(1);
+  expect(await page.locator(".sheen").evaluate((el) => getComputedStyle(el, "::before").animationName)).toBe("none");
   await ctx.close();
 });
 

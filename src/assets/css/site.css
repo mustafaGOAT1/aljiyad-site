@@ -179,15 +179,10 @@ main:focus { outline: none; }
 .fields li + li::before { content: ""; width: .42rem; height: .42rem; margin-inline: var(--s3); background: var(--gold); transform: rotate(45deg); }
 .skyline { position: relative; z-index: 2; width: min(1020px, 100%); aspect-ratio: 2040 / 543; margin: 0 auto; }
 /* Landmark parts: each shows its own column of one transparent image (numbers from scripts/make-skyline.py). */
-.skyline span { position: absolute; background-image: image-set(url("../img/skyline-lines-1020.webp") 1x, url("../img/skyline-lines-2040.webp") 2x); background-repeat: no-repeat; }  /* longhands: size and position come from each part below */
-.sk-palms-a { left: 4.902%; width: 9.265%; top: 0.0%; height: 87.661%; background-size: 1079.365% 114.076%; background-position: 5.402% 0.0%; }
-.sk-ziggurat { left: 14.167%; width: 23.088%; top: 0.0%; height: 87.661%; background-size: 433.121% 114.076%; background-position: 18.419% 0.0%; }
-.sk-gate { left: 38.725%; width: 22.059%; top: 0.0%; height: 87.661%; background-size: 453.333% 114.076%; background-position: 49.686% 0.0%; }
-.sk-palm-b { left: 60.784%; width: 7.5%; top: 0.0%; height: 87.661%; background-size: 1333.333% 114.076%; background-position: 65.713% 0.0%; }
-.sk-malwiya { left: 68.284%; width: 10.539%; top: 0.0%; height: 87.661%; background-size: 948.837% 114.076%; background-position: 76.329% 0.0%; }
-.sk-mosque { left: 78.824%; width: 11.078%; top: 0.0%; height: 87.661%; background-size: 902.655% 114.076%; background-position: 88.644% 0.0%; }
-.sk-palms-c { left: 89.902%; width: 6.912%; top: 0.0%; height: 87.661%; background-size: 1446.809% 114.076%; background-position: 96.577% 0.0%; }
-.sk-ground { left: 0.0%; width: 100.0%; top: 87.661%; height: 12.339%; background-size: 100.0% 810.448%; background-position: 0% 100.0%; }
+/* The art itself (a plain url() first, for browsers without image-set). Kept in high-contrast mode. */
+.skyline::before { content: ""; position: absolute; inset: 0; background: url("../img/skyline-lines-2040.webp") center / 100% 100% no-repeat; background-image: image-set(url("../img/skyline-lines-1020.webp") 1x, url("../img/skyline-lines-2040.webp") 2x); }
+.skyline { forced-color-adjust: none; }
+.sk-pen { display: none; }   /* the drawing pen runs only where scroll can drive it (see Motion) */
 
 /* ---------- Inner page header ---------- */
 .page-head { position: relative; text-align: center; padding-block: var(--s7) var(--s7); border-block-end: 3px solid var(--gold); }
@@ -382,23 +377,29 @@ span.contact-value { font-size: 1.3rem; }
    - page changes: the header logo stays put and the gold marker glides to the new page (spatial consistency);
    - the home hero opens like an invitation, once per visit, and the page titles arrive (welcome, reading order);
    - sections below the fold rise as they scroll in, once, and their gold lines draw (no wall of content popping in);
-   - the hero drifts away as you scroll past it, the skyline sinking into the ground (depth, scroll-linked);
+   - the hero drifts away as you scroll past it, while a gold pen draws the skyline (scroll-linked);
    - the method timeline draws step to step (explanation); buttons squeeze on press (feedback).
    Reduced motion (tiered, see accessible-animation): no travel, zoom, parallax, drawing or page-change motion;
    gentle fades only. */
 @keyframes rise { from { opacity: 0; transform: translateY(var(--from, 12px)); } }
 @keyframes fade { from { opacity: 0; } }
-@keyframes build { from { clip-path: inset(100% 0 0 0); translate: 0 5%; } }   /* a landmark rises out of the ground */
-@keyframes grow { from { clip-path: inset(100% 0 0 0); rotate: -7deg; } }      /* a palm grows and straightens */
-@keyframes spread { from { clip-path: inset(0 50%); } }                          /* the ground line runs out from the centre */
+@keyframes pen { from { stroke-dashoffset: 1; } }   /* a line draws itself (paths use pathLength="1") */
+@keyframes pen-out { to { opacity: 0; } }
+@keyframes art-in { from { opacity: 0; } }
 @keyframes draw { from { transform: scaleX(0); } }
-@keyframes open-frame { from { clip-path: inset(0 50%); } }      /* the frame opens outward from the centre */
+@keyframes open-frame { from { clip-path: inset(0 50%); } to { clip-path: inset(0 0%); } }      /* the frame opens outward from the centre */
 @keyframes settle-corner { from { opacity: 0; scale: .8; } }
 @keyframes turn { from { opacity: 0; transform: rotate(-90deg) scale(.4); } }
-@keyframes sheen { to { transform: translateX(110%); } }
-@keyframes sheen-rtl { from { transform: translateX(110%); } to { transform: translateX(-110%); } }
+/* The glint crosses the logo, glides back softer, and crosses once more (from the reading side). */
+@keyframes sheen {
+  0% { transform: translateX(calc(var(--dir) * -110%)); animation-timing-function: var(--ease-in-out); }
+  33% { transform: translateX(calc(var(--dir) * 110%)); opacity: 1; animation-timing-function: var(--ease-in-out); }
+  40% { opacity: .55; }
+  66% { transform: translateX(calc(var(--dir) * -110%)); opacity: .55; animation-timing-function: var(--ease-in-out); }
+  72% { opacity: 1; }
+  100% { transform: translateX(calc(var(--dir) * 110%)); opacity: 1; }
+}
 @keyframes drift { 0%, 45% { opacity: 1; translate: 0 0; } 100% { opacity: .15; translate: 0 calc(var(--rise) * -4); } }
-@keyframes sink { to { translate: 0 18%; } }
 @keyframes band { to { translate: calc(var(--dir) * -18%) 0; } }
 @keyframes menu-in { from { opacity: 0; transform: translateY(calc(var(--rise) * -.4)); } }
 
@@ -418,8 +419,7 @@ span.contact-value { font-size: 1.3rem; }
   .hero::after { animation-delay: 80ms; }
   .corner { animation: settle-corner 700ms var(--ease-out) 650ms both; }
   .hero-logo { --from: 14px; animation: rise 700ms var(--ease-out) both; }
-  .sheen::before { animation: sheen 1000ms linear 650ms both; }   /* a steady sweep of light */
-  [dir="rtl"] .sheen::before { animation-name: sheen-rtl; }
+  .sheen::before { animation: sheen 3300ms linear 650ms both; }   /* three passes, done in under 5 s (WCAG 2.2.2) */
   .tagline .w { --from: 10px; animation: rise 600ms var(--ease-out) var(--wd, 90ms) both; }
   .tagline .w:nth-child(2) { --wd: 140ms; }
   .tagline .w:nth-child(3) { --wd: 180ms; }
@@ -428,15 +428,6 @@ span.contact-value { font-size: 1.3rem; }
   .hero-lead { --from: 8px; animation: rise 600ms var(--ease-out) 220ms both; }
   .hero .actions { --from: 6px; animation: rise 600ms var(--ease-out) 280ms both; }
   .fields { animation: fade 700ms var(--ease-out) 360ms both; }
-  /* Skyline: the ground runs out from the centre, then the landmarks rise from the gate outward
-     (centre-out reads the same in Arabic and English), and the palms grow last. */
-  .sk-ground { animation: spread 900ms var(--ease-in-out) 200ms both; }
-  .skyline :is(.sk-gate, .sk-ziggurat, .sk-malwiya, .sk-mosque) { animation: build 950ms var(--ease-out) var(--sd, 500ms) both; }
-  .skyline :is(.sk-palm-b, .sk-palms-a, .sk-palms-c) { transform-origin: 50% 100%; animation: grow 900ms var(--ease-out) var(--sd, 900ms) both; }
-  .sk-ziggurat, .sk-malwiya { --sd: 680ms; }
-  .sk-mosque, .sk-palm-b { --sd: 820ms; }
-  .sk-palms-a, .sk-palms-c { --sd: 960ms; }
-
   /* Inner page title: title rises, the diamond turns into place, the rule draws out from it, the intro follows. */
   .page-head h1 { --from: 12px; animation: rise 650ms var(--ease-out) both; }
   .page-head .divider::after { animation: draw 800ms var(--ease-in-out) 120ms both; }
@@ -447,7 +438,18 @@ span.contact-value { font-size: 1.3rem; }
   @supports (animation-timeline: scroll()) {
     .hero-inner { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
     .band-row { animation: band linear both; animation-timeline: view(); animation-range: cover; }
-    .hero .skyline { animation: sink linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+    /* Skyline: as the page scrolls, a gold pen draws the ground out from the centre, then each landmark
+       from the gate outward (centre-out reads the same in both languages); the real art then fades in
+       over the pen's lines. Ranges are how far the page has scrolled. */
+    .sk-pen { display: block; position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--gold); stroke-width: 4; stroke-linejoin: round; stroke-dasharray: 1;
+      animation: pen-out linear both; animation-timeline: scroll(root); animation-range: 44vh 56vh; }
+    .sk-pen path { animation: pen linear both; animation-timeline: scroll(root); animation-range: var(--pr); }
+    .sk-pen-ground { --pr: 0vh 14vh; }
+    .sk-pen-gate { --pr: 3vh 26vh; }
+    .sk-pen-ziggurat, .sk-pen-malwiya { --pr: 9vh 32vh; }
+    .sk-pen-mosque, .sk-pen-palm-b { --pr: 15vh 38vh; }
+    .sk-pen-palms-a, .sk-pen-palms-c { --pr: 20vh 42vh; }
+    .skyline::before { animation: art-in linear both; animation-timeline: scroll(root); animation-range: 36vh 52vh; }
   }
 }
 
@@ -463,7 +465,7 @@ span.contact-value { font-size: 1.3rem; }
 @media (prefers-reduced-motion: no-preference) {
   /* Photos unveil like a stage curtain rising while they settle from a slight zoom. */
   [data-state="hidden"] .mat img { clip-path: inset(100% 0 0 0); scale: 1.08; }
-  [data-state="shown"] .mat img { transition: clip-path 900ms var(--ease-in-out) calc(var(--d, 0ms) + 120ms), scale 1400ms var(--ease-out) calc(var(--d, 0ms) + 120ms); }
+  [data-state="shown"] .mat img { clip-path: inset(0); transition: clip-path 900ms var(--ease-in-out) calc(var(--d, 0ms) + 120ms), scale 1400ms var(--ease-out) calc(var(--d, 0ms) + 120ms); }
   /* Dividers: the diamond turns into place and the rule draws outward from it as the heading arrives. */
   [data-state="hidden"] .divider::after { transform: scaleX(0); }
   [data-state="hidden"] .divider::before { opacity: 0; transform: rotate(-90deg) scale(.4); }
@@ -487,6 +489,7 @@ span.contact-value { font-size: 1.3rem; }
 
 /* ---------- Print: the site prints like the brochure's inner pages ---------- */
 @media print {
+  .skyline::before { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .site-header, .site-footer, .cta-band, .skip-link { display: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   [data-state], [data-state] * { opacity: 1 !important; transform: none !important; scale: none !important; clip-path: none !important; }

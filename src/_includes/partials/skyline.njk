@@ -1,5 +1,5 @@
-{#- The brochure skyline on a transparent ground (scripts/make-skyline.py), cut into its landmarks
-    so they can rise out of the ground one by one, from the gate outward. -#}
+{#- The brochure skyline on a transparent ground (scripts/make-skyline.py), with the outlines a gold pen
+    draws as the page scrolls; the art fades in once they are drawn. -#}
 <div class="skyline" role="img" aria-label="{{ t.img.skyline }}">
-  {%- for part in ["ground", "gate", "ziggurat", "malwiya", "mosque", "palm-b", "palms-a", "palms-c"] %}<span class="sk-{{ part }}"></span>{% endfor %}
+  <svg class="sk-pen" viewBox="0 0 2040 543" aria-hidden="true" focusable="false">{% include "partials/skyline-draw.svg" %}</svg>
 </div>

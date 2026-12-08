@@ -52,7 +52,7 @@ def opaque(im):
 # The logo (xref 1904) is traced to a sharp SVG by scripts/trace-logo.py instead.
 
 # Skyline of Iraqi landmarks on navy (brochure p10)
-save(pdf_image(120).convert("RGB"), "skyline", [1020, 2040], quality=70)
+save(pdf_image(120).convert("RGB"), "skyline", [2040], quality=70)  # source for make-skyline.py
 
 # Event photos (brochure pp. 5, 7, 9, 13, 14). Names describe the picture.
 photos = {
