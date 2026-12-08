@@ -30,7 +30,7 @@
 {%- endif %}
 <link rel="preload" href="/assets/fonts/{{ 'plex-arabic-400' if loc.code == 'ar' else 'plex-latin-400' }}.woff2" as="font" type="font/woff2" crossorigin>
 {%- if pageKey == "home" %}
-<link rel="preload" as="image" href="{{ '/assets/img/logo-light.svg' | url }}" type="image/svg+xml" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/img/logo-light.svg" type="image/svg+xml" fetchpriority="high">
 {%- endif %}
 <link rel="stylesheet" href="/assets/css/site.css?v={{ 'css/site.css' | assetHash }}">
 <script type="module" src="/assets/js/site.js?v={{ 'js/site.js' | assetHash }}"></script>
