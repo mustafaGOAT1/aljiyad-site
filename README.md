@@ -4,7 +4,8 @@ Website for **شركة الجياد لتنظيم المؤتمرات والمنا
 Arabic (main, right-to-left) at `/`, English at `/en/`. Static site built with [Eleventy](https://www.11ty.dev/):
 no frameworks, no trackers, nothing loaded from other sites.
 
-Status: **local only**, not published yet. See "Before publishing" below.
+Status: **temporary preview on GitHub Pages** (private repo mustafaGOAT1/aljiyad-site), deployed by
+`.github/workflows/deploy.yml` on every push to `main`. The real domain is not bought yet.
 
 ## Run it
 
@@ -48,12 +49,15 @@ Screenshots of every page in both languages (with `npm run serve` running in ano
     --layout-features='*' --flavor=woff2 --output-file=src/assets/fonts/amiri-arabic-700.woff2
   ```
 
-## Before publishing
+## Publishing
 
-1. The owner approves the text (Arabic and the English translation) and the photos that show people.
-2. Choose the address (domain), then build with it so search engines get correct links:
-   `SITE_URL=https://example-domain npm run build` (this also turns on the sitemap).
-3. Pick hosting (GitHub Pages works, as for TMAL).
+- Every push to `main` runs `npm run ci`, then builds for GitHub Pages and deploys.
+- Two build settings (see `.env.example`), set as repository variables in GitHub
+  (Settings > Secrets and variables > Actions > Variables):
+  - `SITE_URL`: the public address, used for canonical links and the sitemap.
+  - `PATH_PREFIX`: the sub-path the site is served under (`/aljiyad-site/` on github.io, `/` on a real domain).
+- Moving to the real domain (e.g. aljiyad.events): add it under Settings > Pages > Custom domain, then set
+  `SITE_URL=https://aljiyad.events` and `PATH_PREFIX=/`, and re-run the workflow.
 
 ## Layout
 

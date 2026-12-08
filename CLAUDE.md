@@ -55,4 +55,5 @@ Background on the company for any project built for it. Claude Code reads this f
   `scripts/validate-data.mjs` rejects it.
 - Arabic copy uses Arabic-Indic digits (`digits` filter); phone and email stay Western inside `dir="ltr"`.
 - CSP is a meta tag in `src/_includes/layouts/base.njk`: nothing from other hosts, no inline scripts or styles.
-- Local only: do not create a remote or publish without the user's go-ahead.
+- Published (2026-12-08, user's request "upload the site for now"): private repo mustafaGOAT1/aljiyad-site,
+  GitHub Pages via Actions, indexing allowed (user's choice). Domain not bought yet.
