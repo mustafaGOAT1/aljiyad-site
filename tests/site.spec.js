@@ -77,6 +77,8 @@ for (const p of PAGES) {
       }
       await page.evaluate(() => document.querySelectorAll('img[loading="lazy"]').forEach((i) => (i.loading = "eager")));
       await page.waitForLoadState("networkidle");
+      // networkidle can come before decoding ends on a photo-heavy page; a broken image still fails below.
+      await page.evaluate(() => Promise.all([...document.images].map((i) => i.decode().catch(() => {}))));
       const broken = await page.evaluate(() => [...document.images].filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.src));
       expect(broken).toEqual([]);
     });

@@ -12,6 +12,4 @@ export default {
   instagramUrl: "https://www.instagram.com/aljiyad_events/",
   // Owner-supplied share link resolved to the page's permanent address (share links can expire).
   facebookUrl: "https://www.facebook.com/profile.php?id=61593617699672",
-
-  year: new Date().getUTCFullYear(),
 };
