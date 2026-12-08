@@ -164,3 +164,14 @@ test.describe("scroll reveal", () => {
     await ctx.close();
   });
 });
+
+test("home event mosaic: one tall photo beside two wide ones, linking to the work page", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("");
+  await settle(page);
+  const boxes = await page.locator(".mosaic .mat").evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON()));
+  expect(boxes).toHaveLength(3);
+  expect(Math.abs(boxes[0].top - boxes[1].top)).toBeLessThan(2);
+  expect(Math.abs(boxes[0].bottom - boxes[2].bottom)).toBeLessThan(2); // the first photo spans both rows
+  await expect(page.locator(".mosaic ~ .center-note a")).toHaveAttribute("href", /work\.html$/);
+});

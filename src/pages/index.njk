@@ -62,7 +62,20 @@ eleventyComputed:
   </div>
 </section>
 
-<section class="section" aria-labelledby="why-h">
+<section class="section" aria-labelledby="gallery-h">
+  <div class="wrap">
+    {%- set kicker = false %}{% set heading = t.home.galleryHeading %}{% set headingId = "gallery-h" %}{% set lead = false %}
+    {% include "partials/section-head.njk" %}
+    <ul class="photo-grid mosaic">
+      {%- for photo in ["reception-arch", "conference-hall", "team-stage"] %}
+      <li><figure class="mat">{% set alt = t.img[photo] %}{% set sizes = "(min-width: 700px) 45vw, 100vw" %}{% include "partials/photo.njk" %}</figure></li>
+      {%- endfor %}
+    </ul>
+    <p class="center-note"><a class="text-link" href="/{{ loc.prefix }}work.html">{{ t.cta.work }}</a></p>
+  </div>
+</section>
+
+<section class="section section-paper" aria-labelledby="why-h">
   <div class="wrap">
     {%- set kicker = false %}{% set heading = t.home.whyHeading %}{% set headingId = "why-h" %}{% set lead = false %}
     {% include "partials/section-head.njk" %}

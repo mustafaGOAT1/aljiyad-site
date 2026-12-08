@@ -17,6 +17,8 @@ export const CONTACT = {
 export async function settle(page) {
   await page.evaluate(async () => {
     document.querySelectorAll('[data-state="hidden"]').forEach((el) => (el.dataset.state = "shown"));
+    document.querySelectorAll('img[loading="lazy"]').forEach((i) => (i.loading = "eager"));
+    await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
     await new Promise(requestAnimationFrame);
     await Promise.all(document.getAnimations().filter((a) => a.timeline === document.timeline).map((a) => a.finished.catch(() => {})));
   });

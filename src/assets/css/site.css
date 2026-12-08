@@ -211,12 +211,20 @@ main:focus { outline: none; }
 .photo-grid { display: grid; gap: var(--s5); }
 @media (min-width: 600px) { .photo-grid-3, .photo-grid-2 { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 900px) { .photo-grid-3 { grid-template-columns: repeat(3, 1fr); } }
+/* Home mosaic: one tall photo beside two wide ones; photos are cropped to fill their frames. */
+.mosaic .ph { aspect-ratio: 3 / 2; }
+.mosaic .ph img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 700px) {
+  .mosaic { grid-template-columns: 1fr 1.3fr; grid-template-rows: repeat(2, minmax(0, 1fr)); height: clamp(28rem, 42vw, 38rem); }
+  .mosaic li:first-child { grid-row: span 2; }
+  .mosaic .mat { height: 100%; }
+  .mosaic .ph { aspect-ratio: auto; height: 100%; }
+}
 
 /* Clients */
-.clients { display: grid; gap: var(--s3); }
-@media (min-width: 700px) { .clients { grid-template-columns: repeat(2, 1fr); } }
+.clients { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
 @media (min-width: 1000px) { .clients { grid-template-columns: repeat(4, 1fr); } }
-.clients li { position: relative; display: flex; align-items: center; justify-content: center; min-height: 5.5rem; padding: var(--s4); text-align: center; border: 1px solid var(--line); background: var(--cream); font: 700 1.2rem/1.5 var(--font-head); color: var(--navy); }
+.clients li { position: relative; display: flex; align-items: center; justify-content: center; min-height: 5.5rem; padding: var(--s4); text-align: center; border: 1px solid var(--line); background: var(--cream); font: 700 clamp(1.02rem, .9rem + .5vw, 1.2rem)/1.5 var(--font-head); color: var(--navy); }
 
 /* Number in a navy diamond, like the brochure's step markers */
 .num { display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); background: var(--navy); color: var(--on-navy); font: 700 1.15rem/1 var(--font-head); }
@@ -306,7 +314,8 @@ main:focus { outline: none; }
 /* Contact */
 .contact-cards { display: grid; gap: var(--s5); }
 @media (min-width: 700px) { .contact-cards { grid-template-columns: repeat(2, 1fr); } }
-.contact-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: var(--s2); padding: var(--s6) var(--s5); background: var(--paper); border: 1px solid var(--line); }
+.contact-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: var(--s2); padding: var(--s6) var(--s5); border: 1px solid var(--line); }
+.contact-card:not(.pattern) { background: var(--paper); }
 .contact-label { color: var(--gold-ink); font-weight: 600; }
 .contact-value { font: 700 clamp(1.3rem, 1.1rem + 1vw, 1.75rem)/1.4 var(--font-head); color: var(--navy); overflow-wrap: anywhere; }
 a.contact-value { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
@@ -317,6 +326,9 @@ a.contact-value:hover { text-decoration: underline; text-decoration-color: var(-
 .social-links a { display: inline-flex; align-items: center; min-height: 2.75rem; font: 700 1.3rem/1.4 var(--font-head); color: var(--navy); text-decoration-color: var(--gold); text-underline-offset: .2em; }
 .social-name { display: block; color: var(--muted); font-size: .9rem; }
 span.contact-value { font-size: 1.3rem; }
+.contact-card-place { justify-content: center; border-color: var(--navy); }
+.contact-card-place .contact-label { color: var(--gold-text); }
+.contact-card-place .contact-value { color: var(--on-navy); font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); }
 
 /* ---------- CTA band ---------- */
 .cta-band { padding-block: var(--s7); border-block-start: 3px solid var(--gold); }
@@ -339,7 +351,8 @@ span.contact-value { font-size: 1.3rem; }
 .contact-list dd { min-width: 0; overflow-wrap: anywhere; }
 .contact-list dt { color: var(--gold-text); font-weight: 600; }
 .contact-list dd { color: var(--on-navy); }
-.footer-nav ul { display: grid; gap: 0; }
+.footer-nav ul { display: grid; grid-template-columns: repeat(2, max-content); gap: 0 var(--s7); }
+@media (min-width: 900px) { .footer-nav ul { grid-template-columns: none; } }
 .footer-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; min-width: 2.75rem; }
 .footer-legal { margin-block-start: var(--s6); padding-block-start: var(--s4); border-block-start: 1px solid rgba(191, 160, 104, .4); color: var(--on-navy-muted); font-size: .88rem; }
 .footer-legal p { margin-block-end: var(--s1); }

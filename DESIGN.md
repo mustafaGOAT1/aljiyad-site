@@ -58,7 +58,11 @@ Icons: the favicon and app icons (the company's gold horse on navy) were approve
   Secondary items use a ruled list (hairline above each, no box); a sequence uses the timeline; a list
   with one main point leads with that point on a navy panel ("Why Al-Jiyad").
 - Tap targets: every standalone link or button is at least 44 x 44 px.
-- Photos: white mat with a thin gold border and a caption below, as in the brochure.
+- Photos: white mat with a thin gold border and a caption below, as in the brochure. The home page shows
+  real events as a mosaic (one tall photo beside two wide ones, cropped to fill), so it shows the work
+  rather than only describing it.
+- Clients: two columns even on phones, so four names do not become four full-width boxes.
+- Contact: the address card is a navy panel, so its open space reads as intended.
 - Buttons: solid navy with cream text; on navy, solid gold with navy text. Square corners.
 
 ## Motion
