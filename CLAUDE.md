@@ -56,4 +56,7 @@ Background on the company for any project built for it. Claude Code reads this f
 - Arabic copy uses Arabic-Indic digits (`digits` filter); phone and email stay Western inside `dir="ltr"`.
 - CSP is a meta tag in `src/_includes/layouts/base.njk`: nothing from other hosts, no inline scripts or styles.
 - Published (2026-12-08, user's request "upload the site for now"): private repo mustafaGOAT1/aljiyad-site,
-  GitHub Pages via Actions, indexing allowed (user's choice). Domain not bought yet.
+  made public on 2026-12-08 at the user's choice (free Pages needs a public repo), GitHub Pages via Actions,
+  indexing allowed (user's choice). Live: https://mustafagoat1.github.io/aljiyad-site/. Domain not bought yet.
+- Setting GitHub variables from Git Bash: prefix with `MSYS_NO_PATHCONV=1`, or "/aljiyad-site/" is rewritten
+  into "C:/Program Files/Git/aljiyad-site/" (this broke the first deploy). scripts/check-paths.mjs now guards it.

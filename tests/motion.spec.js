@@ -26,6 +26,7 @@ test("page-change motion is switched on only for people who have not asked for r
 // Cross-page view transitions need Chromium 126+. The system Chrome used for the rest of the suite is older,
 // so this test drives Microsoft Edge when it is installed and is skipped otherwise.
 test("moving between pages runs a view transition, except under reduced motion", async ({ baseURL }) => {
+  test.slow(); // launches a second browser and up to four fresh contexts: slow on shared CI machines
   let edge;
   try { edge = await chromium.launch({ channel: "msedge" }); } catch { test.skip(true, "Microsoft Edge is not installed"); }
   const navigate = async (reducedMotion) => {

@@ -4,7 +4,7 @@ Website for **شركة الجياد لتنظيم المؤتمرات والمنا
 Arabic (main, right-to-left) at `/`, English at `/en/`. Static site built with [Eleventy](https://www.11ty.dev/):
 no frameworks, no trackers, nothing loaded from other sites.
 
-Status: **temporary preview on GitHub Pages** (private repo mustafaGOAT1/aljiyad-site), deployed by
+Status: **temporary preview** at https://mustafagoat1.github.io/aljiyad-site/ (public repo mustafaGOAT1/aljiyad-site), deployed by
 `.github/workflows/deploy.yml` on every push to `main`. The real domain is not bought yet.
 
 ## Run it
