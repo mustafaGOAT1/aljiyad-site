@@ -75,11 +75,14 @@ Tokens in `site.css`: `--ease-out` cubic-bezier(0.23, 1, 0.32, 1), `--ease-in-ou
 | What | Motion | Purpose |
 |---|---|---|
 | Page changes | page crossfades; the header logo stays put and the gold marker under the current menu item glides to the new one (on a language switch the logo crosses to its mirrored side) | Spatial consistency |
-| Home hero | the double gold frame opens outward from the centre while the logo rises; corners settle as the frame reaches them; the tagline arrives word by word (never letter by letter: Arabic letters must stay joined), then intro and buttons; one gold glint sweeps across the logo as it lands (gold, because white would vanish on its white strokes); the skyline rises out of the ground | Welcome, once per visit; reading order |
+| Home hero | the double gold frame opens outward from the centre while the logo rises; corners settle as the frame reaches them; the tagline arrives word by word (never letter by letter: Arabic letters must stay joined), then intro and buttons; one gold glint sweeps across the logo as it lands (gold, because white would vanish on its white strokes); the tagline is large and two-tone (cream, last word gold) | Welcome, once per visit; reading order |
+| Skyline (home hero, trips header) | the ground line runs out from the centre, then the landmarks rise out of it one by one from the Ishtar Gate outward (ziggurat and Malwiya, then mosque and palm, then the outer palms, which grow and straighten). Centre-out reads the same in both languages. The art is the brochure skyline with its navy ground made transparent (`scripts/make-skyline.py`), cut into landmark columns | The brand's Iraq, built in front of you |
+| Type band under the hero | one slim row of the fields of work (decorative, `aria-hidden`; the real list is in the hero) slides toward the reading side as the page scrolls; it moves only with scroll | Energy without noise |
 | Scrolling past the hero | the hero copy drifts up and fades only once it is mostly off screen; the home skyline sinks back into the ground (the trips page skyline stays put in its band) | Depth |
 | Inner page title | title rises, the diamond turns into place, the rule draws out from it, the intro follows | Same, lighter |
 | Sections below the fold | rise 16px as they scroll in, once; groups stagger 0/70/118/160ms... capped at 320ms | Content arrives instead of sitting as a wall |
 | Gold lines | card and client-tile top rules draw in from the reading side; divider diamonds turn into place | The brochure's gold ink being drawn |
+| Home photos | three only, one tall beside two wide; the rest live on the work page | Show the work without crowding the page |
 | Photos | unveil bottom-up like a stage curtain while settling from a slight zoom inside their mat | Events brand: the curtain |
 | Method timeline | each number settles, each connecting line draws to the next step | Explanation: the order of the work |
 | Buttons | squeeze to 0.97 on press, 160ms | Feedback |

@@ -60,6 +60,22 @@ test("only the home hero's skyline sinks on scroll (the trips skyline stays in i
   expect(names).not.toContain("sink");
 });
 
+test("skyline builds itself from the gate outward, then stands complete", async ({ page }) => {
+  await page.goto("");
+  const parts = page.locator(".hero .skyline span");
+  await expect(parts).toHaveCount(8);
+  await expect(page.locator(".hero .skyline")).toHaveAttribute("aria-label", i18n("ar").img.skyline);
+  const delay = (cls) => page.locator(`.hero .sk-${cls}`).evaluate((el) => parseFloat(getComputedStyle(el).animationDelay));
+  expect(await delay("gate")).toBeLessThan(await delay("ziggurat"));
+  expect(await delay("ziggurat")).toBeLessThan(await delay("mosque"));
+  expect(await delay("mosque")).toBeLessThan(await delay("palms-a"));
+  await settle(page);
+  const clips = await parts.evaluateAll((els) => els.map((el) => getComputedStyle(el).clipPath));
+  expect(clips.every((c) => c === "none")).toBe(true); // nothing left hidden once it has played
+  await page.goto("trips.html");
+  await expect(page.locator(".page-head .skyline span")).toHaveCount(8);
+});
+
 test("tagline reads the same after being split into words", async ({ page }) => {
   await page.goto("");
   await expect(page.locator(".hero .tagline")).toHaveText(i18n("ar").meta.tagline);
@@ -91,6 +107,7 @@ test("reduced motion: no scroll-linked motion, no page-change names, no frame op
   expect(scrollLinked).toBe(0);
   expect(await page.locator(".brand").evaluate((el) => getComputedStyle(el).viewTransitionName)).toBe("none");
   expect(await page.locator(".hero").evaluate((el) => getComputedStyle(el, "::before").animationName)).toBe("none");
+  expect(await page.locator(".hero .skyline span").evaluateAll((els) => els.map((el) => getComputedStyle(el).animationName))).toEqual(Array(8).fill("none"));
   await ctx.close();
 });
 

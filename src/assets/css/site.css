@@ -157,7 +157,6 @@ main:focus { outline: none; }
 
 /* ---------- Hero (the brochure cover) ---------- */
 .hero { position: relative; overflow: hidden; text-align: center; padding-block: var(--s7) 0; }
-.hero::before, .hero::after { z-index: 1; }
 .hero::before { content: ""; position: absolute; inset: var(--s4); border: 1px solid var(--gold); pointer-events: none; }
 .hero::after { content: ""; position: absolute; inset: calc(var(--s4) + 6px); border: 1px solid rgba(191, 160, 104, .5); pointer-events: none; }
 .corner { position: absolute; z-index: 1; width: clamp(56px, 9vw, 110px); aspect-ratio: 1; background: url("../img/corner.webp") no-repeat center / contain; inset-block-start: calc(var(--s4) + 10px); pointer-events: none; }
@@ -174,20 +173,21 @@ main:focus { outline: none; }
 .hero-logo img { width: 100%; }
 .tagline { margin: var(--s5) 0 var(--s4); font: 700 clamp(2.5rem, 1.2rem + 5.2vw, 5.75rem)/1.25 var(--font-head); color: var(--on-navy); }
 .tagline .w-gold { color: var(--gold-text); }
-/* A real event under a navy wash: the cover shows the work, the pattern and frame keep the brochure. */
-.hero-photo { position: absolute; inset: 0; z-index: 0; }
-.hero-photo::before { content: ""; position: absolute; inset: 0; background: url("../img/conference-hall-1280.webp") center 40% / cover; filter: grayscale(1) contrast(1.05); }
-/* The wash ends in solid navy where the skyline stands, so its navy ground meets no seam. */
-.hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--navy) 0, var(--navy) 18rem, rgba(27, 53, 92, .84) 26rem, rgba(19, 40, 69, .68)); }
-@media (max-width: 699px) {
-  .hero-photo::before { background-image: url("../img/conference-hall-640.webp"); }
-  .hero-photo::after { background: linear-gradient(to top, var(--navy) 0, var(--navy) 7rem, rgba(27, 53, 92, .84) 12rem, rgba(19, 40, 69, .7)); }
-}
 .hero-lead { max-width: 40rem; margin: 0 auto var(--s6); color: var(--on-navy); font-size: 1.1rem; }
 .fields { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2) 0; margin-block-start: var(--s6); color: var(--on-navy-muted); font-weight: 600; font-size: .98rem; }
 .fields li { display: inline-flex; align-items: center; }
 .fields li + li::before { content: ""; width: .42rem; height: .42rem; margin-inline: var(--s3); background: var(--gold); transform: rotate(45deg); }
-.skyline { position: relative; z-index: 2; width: min(1020px, 100%); margin: 0 auto; }
+.skyline { position: relative; z-index: 2; width: min(1020px, 100%); aspect-ratio: 2040 / 543; margin: 0 auto; }
+/* Landmark parts: each shows its own column of one transparent image (numbers from scripts/make-skyline.py). */
+.skyline span { position: absolute; background-image: image-set(url("../img/skyline-lines-1020.webp") 1x, url("../img/skyline-lines-2040.webp") 2x); background-repeat: no-repeat; }  /* longhands: size and position come from each part below */
+.sk-palms-a { left: 4.902%; width: 9.265%; top: 0.0%; height: 87.661%; background-size: 1079.365% 114.076%; background-position: 5.402% 0.0%; }
+.sk-ziggurat { left: 14.167%; width: 23.088%; top: 0.0%; height: 87.661%; background-size: 433.121% 114.076%; background-position: 18.419% 0.0%; }
+.sk-gate { left: 38.725%; width: 22.059%; top: 0.0%; height: 87.661%; background-size: 453.333% 114.076%; background-position: 49.686% 0.0%; }
+.sk-palm-b { left: 60.784%; width: 7.5%; top: 0.0%; height: 87.661%; background-size: 1333.333% 114.076%; background-position: 65.713% 0.0%; }
+.sk-malwiya { left: 68.284%; width: 10.539%; top: 0.0%; height: 87.661%; background-size: 948.837% 114.076%; background-position: 76.329% 0.0%; }
+.sk-mosque { left: 78.824%; width: 11.078%; top: 0.0%; height: 87.661%; background-size: 902.655% 114.076%; background-position: 88.644% 0.0%; }
+.sk-palms-c { left: 89.902%; width: 6.912%; top: 0.0%; height: 87.661%; background-size: 1446.809% 114.076%; background-position: 96.577% 0.0%; }
+.sk-ground { left: 0.0%; width: 100.0%; top: 87.661%; height: 12.339%; background-size: 100.0% 810.448%; background-position: 0% 100.0%; }
 
 /* ---------- Inner page header ---------- */
 .page-head { position: relative; text-align: center; padding-block: var(--s7) var(--s7); border-block-end: 3px solid var(--gold); }
@@ -225,33 +225,21 @@ main:focus { outline: none; }
 .photo-grid { display: grid; gap: var(--s5); }
 @media (min-width: 600px) { .photo-grid-3, .photo-grid-2 { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 900px) { .photo-grid-3 { grid-template-columns: repeat(3, 1fr); } }
-
-/* Giant type band: the fields of work, huge, two rows sliding opposite ways as the page scrolls. Decorative. */
-.band { overflow: clip; /* clip, not hidden: hidden would make the band its own scroller and freeze view() */ padding-block: var(--s6); background: var(--cream); border-block-end: 1px solid var(--line); }
-.band-row { display: flex; width: max-content; margin: 0; font: 700 clamp(2.6rem, 1.4rem + 5vw, 6.5rem)/1.35 var(--font-head); color: var(--navy); white-space: nowrap; }
-.band-row span { display: inline-flex; align-items: center; }
-.band-row span::after { content: ""; width: .18em; height: .18em; margin-inline: .45em; background: var(--gold); rotate: 45deg; }
-.band-row-2 { color: var(--gold-ink); }
-
-/* Event reel: every event photo in a row. Desktop: the row slides sideways while the section is pinned.
-   Phones, older browsers and reduced motion: a row you swipe. */
-.reel { padding-block: var(--s8); }
-.reel-scroll { overflow-x: auto; scroll-snap-type: x mandatory; padding-block-end: var(--s3); }
-.reel-track { display: flex; gap: var(--s5); width: max-content; padding-inline: max(1rem, 4vw); }
-.reel-track li { scroll-snap-align: center; }
-.reel-track .mat { width: max-content; }
-.reel-track img { width: auto; height: min(56vh, 30rem); }
-@media (max-width: 699px) { .reel-track img { height: 52vh; max-width: 82vw; object-fit: cover; } }
-.reel-track figcaption { max-width: 22rem; margin-inline: auto; }
-.reel .center-note { margin-block-start: var(--s5); }
-@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
-  @supports (view-timeline-name: --a) {
-    .reel { height: 320vh; padding-block: 0; view-timeline-name: --reel; }
-    .reel-sticky { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
-    .reel-scroll { overflow: visible; }
-    .reel-track { animation: reel linear both; animation-timeline: --reel; animation-range: contain 0% contain 100%; }
-  }
+/* Home mosaic: one tall photo beside two wide ones; photos are cropped to fill their frames. */
+.mosaic .ph { aspect-ratio: 3 / 2; }
+.mosaic .ph img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 700px) {
+  .mosaic { grid-template-columns: 1fr 1.3fr; grid-template-rows: repeat(2, minmax(0, 1fr)); height: clamp(28rem, 42vw, 38rem); }
+  .mosaic li:first-child { grid-row: span 2; }
+  .mosaic .mat { height: 100%; }
+  .mosaic .ph { aspect-ratio: auto; height: 100%; }
 }
+
+/* Type band: the fields of work in one slim row that slides as the page scrolls. Decorative. */
+.band { overflow: clip; /* clip, not hidden: hidden would make the band its own scroller and freeze view() */ padding-block: var(--s4); background: var(--paper); border-block-end: 1px solid var(--line); }
+.band-row { display: flex; width: max-content; margin: 0; font: 700 clamp(1.2rem, 1rem + .9vw, 1.7rem)/1.5 var(--font-head); color: var(--navy); white-space: nowrap; }
+.band-row span { display: inline-flex; align-items: center; }
+.band-row span::after { content: ""; width: .32em; height: .32em; margin-inline: 1.1em; background: var(--gold); rotate: 45deg; }
 
 /* Clients */
 .clients { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
@@ -400,7 +388,9 @@ span.contact-value { font-size: 1.3rem; }
    gentle fades only. */
 @keyframes rise { from { opacity: 0; transform: translateY(var(--from, 12px)); } }
 @keyframes fade { from { opacity: 0; } }
-@keyframes ground { from { clip-path: inset(100% 0 0 0); } }   /* the skyline rises out of the ground */
+@keyframes build { from { clip-path: inset(100% 0 0 0); translate: 0 5%; } }   /* a landmark rises out of the ground */
+@keyframes grow { from { clip-path: inset(100% 0 0 0); rotate: -7deg; } }      /* a palm grows and straightens */
+@keyframes spread { from { clip-path: inset(0 50%); } }                          /* the ground line runs out from the centre */
 @keyframes draw { from { transform: scaleX(0); } }
 @keyframes open-frame { from { clip-path: inset(0 50%); } }      /* the frame opens outward from the centre */
 @keyframes settle-corner { from { opacity: 0; scale: .8; } }
@@ -409,11 +399,7 @@ span.contact-value { font-size: 1.3rem; }
 @keyframes sheen-rtl { from { transform: translateX(110%); } to { transform: translateX(-110%); } }
 @keyframes drift { 0%, 45% { opacity: 1; translate: 0 0; } 100% { opacity: .15; translate: 0 calc(var(--rise) * -4); } }
 @keyframes sink { to { translate: 0 18%; } }
-@keyframes reel { to { translate: calc(var(--dir) * (100vw - 100%)) 0; } }
-@keyframes band-a { to { translate: calc(var(--dir) * -28%) 0; } }
-@keyframes band-b { from { translate: calc(var(--dir) * -28%) 0; } }
-@keyframes photo-in { from { scale: 1.12; } }
-@keyframes photo-drift { to { scale: 1.12; translate: 0 6%; } }
+@keyframes band { to { translate: calc(var(--dir) * -18%) 0; } }
 @keyframes menu-in { from { opacity: 0; transform: translateY(calc(var(--rise) * -.4)); } }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -427,7 +413,7 @@ span.contact-value { font-size: 1.3rem; }
 
   /* Home hero. Cast: the frame opens and the logo rises together (lead); corners settle as the frame reaches
      them; the tagline arrives word by word, then intro and buttons (support, shrinking gaps); the light passes
-     over the logo as it lands; fields fade (decoration); the skyline rises out of the ground last. */
+     over the logo as it lands; fields fade (decoration); the skyline builds itself last. */
   .hero::before, .hero::after { animation: open-frame 1000ms var(--ease-in-out) both; }
   .hero::after { animation-delay: 80ms; }
   .corner { animation: settle-corner 700ms var(--ease-out) 650ms both; }
@@ -442,8 +428,14 @@ span.contact-value { font-size: 1.3rem; }
   .hero-lead { --from: 8px; animation: rise 600ms var(--ease-out) 220ms both; }
   .hero .actions { --from: 6px; animation: rise 600ms var(--ease-out) 280ms both; }
   .fields { animation: fade 700ms var(--ease-out) 360ms both; }
-  .skyline { animation: ground 1000ms var(--ease-in-out) 300ms both; }
-  .hero-photo { animation: photo-in 2400ms var(--ease-out) both; }   /* the photo settles as the cover opens (under 5 s, then still) */
+  /* Skyline: the ground runs out from the centre, then the landmarks rise from the gate outward
+     (centre-out reads the same in Arabic and English), and the palms grow last. */
+  .sk-ground { animation: spread 900ms var(--ease-in-out) 200ms both; }
+  .skyline :is(.sk-gate, .sk-ziggurat, .sk-malwiya, .sk-mosque) { animation: build 950ms var(--ease-out) var(--sd, 500ms) both; }
+  .skyline :is(.sk-palm-b, .sk-palms-a, .sk-palms-c) { transform-origin: 50% 100%; animation: grow 900ms var(--ease-out) var(--sd, 900ms) both; }
+  .sk-ziggurat, .sk-malwiya { --sd: 680ms; }
+  .sk-mosque, .sk-palm-b { --sd: 820ms; }
+  .sk-palms-a, .sk-palms-c { --sd: 960ms; }
 
   /* Inner page title: title rises, the diamond turns into place, the rule draws out from it, the intro follows. */
   .page-head h1 { --from: 12px; animation: rise 650ms var(--ease-out) both; }
@@ -454,10 +446,8 @@ span.contact-value { font-size: 1.3rem; }
   /* Scroll-linked depth, only where the browser drives it from scroll (elsewhere: nothing, never stuck). */
   @supports (animation-timeline: scroll()) {
     .hero-inner { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
-    .hero-photo { animation: photo-in 2400ms var(--ease-out) both, photo-drift linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 100vh; }
-    .band-row { animation: band-a linear both; animation-timeline: view(); animation-range: cover; }
-    .band-row-2 { animation-name: band-b; }
-    .hero .skyline { animation: ground 1000ms var(--ease-in-out) 300ms both, sink linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 100vh; }
+    .band-row { animation: band linear both; animation-timeline: view(); animation-range: cover; }
+    .hero .skyline { animation: sink linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
   }
 }
 

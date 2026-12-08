@@ -1,0 +1,5 @@
+{#- The brochure skyline on a transparent ground (scripts/make-skyline.py), cut into its landmarks
+    so they can rise out of the ground one by one, from the gate outward. -#}
+<div class="skyline" role="img" aria-label="{{ t.img.skyline }}">
+  {%- for part in ["ground", "gate", "ziggurat", "malwiya", "mosque", "palm-b", "palms-a", "palms-c"] %}<span class="sk-{{ part }}"></span>{% endfor %}
+</div>
