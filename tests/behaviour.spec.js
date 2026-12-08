@@ -165,13 +165,31 @@ test.describe("scroll reveal", () => {
   });
 });
 
-test("home event mosaic: one tall photo beside two wide ones, linking to the work page", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
+test("home event reel slides toward the reading side as you scroll, and is a swipe row on phones", async ({ page }) => {
+  for (const [path, sign] of [["", 1], ["en/", -1]]) {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(path);
+    const top = await page.locator(".reel").evaluate((el) => el.getBoundingClientRect().top + scrollY);
+    const x = () => page.locator(".reel-track").evaluate((el) => el.getBoundingClientRect().left);
+    await page.evaluate((y) => scrollTo(0, y), top);
+    const start = await x();
+    await page.evaluate((y) => scrollTo(0, y + innerHeight), top);
+    await expect.poll(async () => Math.sign((await x()) - start)).toBe(sign); // RTL moves right, LTR moves left
+    await expect(page.locator(".reel-sticky")).toBeInViewport({ ratio: 0.95 }); // pinned while it slides
+  }
+  await expect(page.locator(".reel-track li")).toHaveCount(8);
+  await expect(page.locator(".reel .center-note a")).toHaveAttribute("href", /work\.html$/);
+  await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("");
-  await settle(page);
-  const boxes = await page.locator(".mosaic .mat").evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON()));
-  expect(boxes).toHaveLength(3);
-  expect(Math.abs(boxes[0].top - boxes[1].top)).toBeLessThan(2);
-  expect(Math.abs(boxes[0].bottom - boxes[2].bottom)).toBeLessThan(2); // the first photo spans both rows
-  await expect(page.locator(".mosaic ~ .center-note a")).toHaveAttribute("href", /work\.html$/);
+  expect(await page.locator(".reel-scroll").evaluate((el) => getComputedStyle(el).overflowX)).toBe("auto");
+});
+
+test("giant type band is decorative and its rows slide opposite ways", async ({ page }) => {
+  await page.goto("");
+  await expect(page.locator(".band")).toHaveAttribute("aria-hidden", "true");
+  const tx = () => page.locator(".band-row").evaluateAll((rows) => rows.map((r) => r.getBoundingClientRect().left));
+  await page.evaluate(() => scrollTo(0, 300));
+  const a = await tx();
+  await page.evaluate(() => scrollTo(0, 1100));
+  await expect.poll(async () => { const b = await tx(); return Math.sign(b[0] - a[0]) * Math.sign(b[1] - a[1]); }).toBe(-1);
 });

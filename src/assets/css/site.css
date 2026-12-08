@@ -10,6 +10,7 @@
 
 /* ---------- Tokens ---------- */
 :root {
+  --dir: 1;      /* reading direction for horizontal motion */
   --navy: #1b355c;
   --navy-deep: #132845;
   --gold: #bfa068;        /* ornament; text only on navy */
@@ -36,6 +37,8 @@
   --wrap: 72rem;
   color-scheme: light;
 }
+
+[dir="rtl"] { --dir: -1; }   /* after :root, which matches the same element */
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -154,6 +157,7 @@ main:focus { outline: none; }
 
 /* ---------- Hero (the brochure cover) ---------- */
 .hero { position: relative; overflow: hidden; text-align: center; padding-block: var(--s7) 0; }
+.hero::before, .hero::after { z-index: 1; }
 .hero::before { content: ""; position: absolute; inset: var(--s4); border: 1px solid var(--gold); pointer-events: none; }
 .hero::after { content: ""; position: absolute; inset: calc(var(--s4) + 6px); border: 1px solid rgba(191, 160, 104, .5); pointer-events: none; }
 .corner { position: absolute; z-index: 1; width: clamp(56px, 9vw, 110px); aspect-ratio: 1; background: url("../img/corner.webp") no-repeat center / contain; inset-block-start: calc(var(--s4) + 10px); pointer-events: none; }
@@ -162,13 +166,23 @@ main:focus { outline: none; }
 [dir="rtl"] .corner-ts { transform: scaleX(-1); }
 [dir="rtl"] .corner-te { transform: none; }
 .hero-inner { position: relative; z-index: 2; padding-block: var(--s5) var(--s6); }
-.hero-logo { position: relative; margin: 0 auto; width: min(440px, 80vw); }
+.hero-logo { position: relative; margin: 0 auto; width: min(360px, 72vw); }
 /* A single gold glint across the logo (white would vanish on the white strokes), masked to the logo's own shape. Off-canvas unless animated. */
 .sheen { position: absolute; inset: 0; pointer-events: none; overflow: hidden; -webkit-mask: url("../img/logo-light.svg") top center / 100% auto no-repeat; mask: url("../img/logo-light.svg") top center / 100% auto no-repeat; }
 .sheen::before { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 36%, rgba(214, 186, 128, .95) 50%, transparent 64%); transform: translateX(-110%); }
 .tagline .w { display: inline-block; }
 .hero-logo img { width: 100%; }
-.tagline { margin: var(--s5) 0 var(--s3); font: 700 clamp(1.7rem, 1.2rem + 2.2vw, 2.6rem)/1.4 var(--font-head); color: var(--gold); }
+.tagline { margin: var(--s5) 0 var(--s4); font: 700 clamp(2.5rem, 1.2rem + 5.2vw, 5.75rem)/1.25 var(--font-head); color: var(--on-navy); }
+.tagline .w-gold { color: var(--gold-text); }
+/* A real event under a navy wash: the cover shows the work, the pattern and frame keep the brochure. */
+.hero-photo { position: absolute; inset: 0; z-index: 0; }
+.hero-photo::before { content: ""; position: absolute; inset: 0; background: url("../img/conference-hall-1280.webp") center 40% / cover; filter: grayscale(1) contrast(1.05); }
+/* The wash ends in solid navy where the skyline stands, so its navy ground meets no seam. */
+.hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--navy) 0, var(--navy) 18rem, rgba(27, 53, 92, .84) 26rem, rgba(19, 40, 69, .68)); }
+@media (max-width: 699px) {
+  .hero-photo::before { background-image: url("../img/conference-hall-640.webp"); }
+  .hero-photo::after { background: linear-gradient(to top, var(--navy) 0, var(--navy) 7rem, rgba(27, 53, 92, .84) 12rem, rgba(19, 40, 69, .7)); }
+}
 .hero-lead { max-width: 40rem; margin: 0 auto var(--s6); color: var(--on-navy); font-size: 1.1rem; }
 .fields { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2) 0; margin-block-start: var(--s6); color: var(--on-navy-muted); font-weight: 600; font-size: .98rem; }
 .fields li { display: inline-flex; align-items: center; }
@@ -211,14 +225,32 @@ main:focus { outline: none; }
 .photo-grid { display: grid; gap: var(--s5); }
 @media (min-width: 600px) { .photo-grid-3, .photo-grid-2 { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 900px) { .photo-grid-3 { grid-template-columns: repeat(3, 1fr); } }
-/* Home mosaic: one tall photo beside two wide ones; photos are cropped to fill their frames. */
-.mosaic .ph { aspect-ratio: 3 / 2; }
-.mosaic .ph img { width: 100%; height: 100%; object-fit: cover; }
-@media (min-width: 700px) {
-  .mosaic { grid-template-columns: 1fr 1.3fr; grid-template-rows: repeat(2, minmax(0, 1fr)); height: clamp(28rem, 42vw, 38rem); }
-  .mosaic li:first-child { grid-row: span 2; }
-  .mosaic .mat { height: 100%; }
-  .mosaic .ph { aspect-ratio: auto; height: 100%; }
+
+/* Giant type band: the fields of work, huge, two rows sliding opposite ways as the page scrolls. Decorative. */
+.band { overflow: clip; /* clip, not hidden: hidden would make the band its own scroller and freeze view() */ padding-block: var(--s6); background: var(--cream); border-block-end: 1px solid var(--line); }
+.band-row { display: flex; width: max-content; margin: 0; font: 700 clamp(2.6rem, 1.4rem + 5vw, 6.5rem)/1.35 var(--font-head); color: var(--navy); white-space: nowrap; }
+.band-row span { display: inline-flex; align-items: center; }
+.band-row span::after { content: ""; width: .18em; height: .18em; margin-inline: .45em; background: var(--gold); rotate: 45deg; }
+.band-row-2 { color: var(--gold-ink); }
+
+/* Event reel: every event photo in a row. Desktop: the row slides sideways while the section is pinned.
+   Phones, older browsers and reduced motion: a row you swipe. */
+.reel { padding-block: var(--s8); }
+.reel-scroll { overflow-x: auto; scroll-snap-type: x mandatory; padding-block-end: var(--s3); }
+.reel-track { display: flex; gap: var(--s5); width: max-content; padding-inline: max(1rem, 4vw); }
+.reel-track li { scroll-snap-align: center; }
+.reel-track .mat { width: max-content; }
+.reel-track img { width: auto; height: min(56vh, 30rem); }
+@media (max-width: 699px) { .reel-track img { height: 52vh; max-width: 82vw; object-fit: cover; } }
+.reel-track figcaption { max-width: 22rem; margin-inline: auto; }
+.reel .center-note { margin-block-start: var(--s5); }
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  @supports (view-timeline-name: --a) {
+    .reel { height: 320vh; padding-block: 0; view-timeline-name: --reel; }
+    .reel-sticky { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+    .reel-scroll { overflow: visible; }
+    .reel-track { animation: reel linear both; animation-timeline: --reel; animation-range: contain 0% contain 100%; }
+  }
 }
 
 /* Clients */
@@ -377,6 +409,11 @@ span.contact-value { font-size: 1.3rem; }
 @keyframes sheen-rtl { from { transform: translateX(110%); } to { transform: translateX(-110%); } }
 @keyframes drift { 0%, 45% { opacity: 1; translate: 0 0; } 100% { opacity: .15; translate: 0 calc(var(--rise) * -4); } }
 @keyframes sink { to { translate: 0 18%; } }
+@keyframes reel { to { translate: calc(var(--dir) * (100vw - 100%)) 0; } }
+@keyframes band-a { to { translate: calc(var(--dir) * -28%) 0; } }
+@keyframes band-b { from { translate: calc(var(--dir) * -28%) 0; } }
+@keyframes photo-in { from { scale: 1.12; } }
+@keyframes photo-drift { to { scale: 1.12; translate: 0 6%; } }
 @keyframes menu-in { from { opacity: 0; transform: translateY(calc(var(--rise) * -.4)); } }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -406,6 +443,7 @@ span.contact-value { font-size: 1.3rem; }
   .hero .actions { --from: 6px; animation: rise 600ms var(--ease-out) 280ms both; }
   .fields { animation: fade 700ms var(--ease-out) 360ms both; }
   .skyline { animation: ground 1000ms var(--ease-in-out) 300ms both; }
+  .hero-photo { animation: photo-in 2400ms var(--ease-out) both; }   /* the photo settles as the cover opens (under 5 s, then still) */
 
   /* Inner page title: title rises, the diamond turns into place, the rule draws out from it, the intro follows. */
   .page-head h1 { --from: 12px; animation: rise 650ms var(--ease-out) both; }
@@ -416,6 +454,9 @@ span.contact-value { font-size: 1.3rem; }
   /* Scroll-linked depth, only where the browser drives it from scroll (elsewhere: nothing, never stuck). */
   @supports (animation-timeline: scroll()) {
     .hero-inner { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+    .hero-photo { animation: photo-in 2400ms var(--ease-out) both, photo-drift linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 100vh; }
+    .band-row { animation: band-a linear both; animation-timeline: view(); animation-range: cover; }
+    .band-row-2 { animation-name: band-b; }
     .hero .skyline { animation: ground 1000ms var(--ease-in-out) 300ms both, sink linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 100vh; }
   }
 }
